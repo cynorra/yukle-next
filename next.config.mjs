@@ -29,6 +29,8 @@ const nextConfig = {
   },
   async rewrites() {
     return [
+      // The home page is served at "/" without a redirect (see src/middleware.ts).
+      { source: '/', destination: '/en' },
       {
         source: '/.well-known/llms.txt',
         destination: '/llms.txt',

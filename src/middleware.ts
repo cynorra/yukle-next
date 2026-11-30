@@ -167,6 +167,11 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // The English home page lives at "/" (next.config.mjs rewrites it to the /en route);
+  // "/en" itself permanently redirects there so there is a single home URL.
+  if (pathname === '/') return NextResponse.next();
+  if (pathname === '/en') return NextResponse.redirect(new URL(`/${search}`, origin), 301);
+
   // 2. English-only site (since 2026-09-19). Every non-English locale prefix
   // is a permanent redirect to its English equivalent, so previously indexed
   // /de/..., /tr/... etc. URLs consolidate onto /en instead of 404ing, and no
@@ -191,12 +196,9 @@ export async function middleware(request: NextRequest) {
   const urlLocale = localeMatch && SUPPORTED_LOCALES.includes(localeMatch[1]) ? localeMatch[1] : null;
 
   if (!urlLocale) {
-    // Bare path (e.g. "/", "/blog", "/marketplace/123") — always English.
-    // (avoid appending a trailing slash for the root path so we don't trigger
-    // a second trailing-slash-normalization redirect on the hosting platform)
+    // Bare path (e.g. "/blog", "/about") — always English.
     if (/^\/(blog|marketplace)\/.+/.test(pathname)) return goneResponse(); // legacy un-prefixed deep URLs
-    const suffix = pathname === '/' ? '' : pathname;
-    return NextResponse.redirect(new URL(`/${ACTIVE_LOCALE}${suffix}${search}`, origin), 301);
+    return NextResponse.redirect(new URL(`/${ACTIVE_LOCALE}${pathname}${search}`, origin), 301);
   }
 
   if (urlLocale !== ACTIVE_LOCALE) {
@@ -204,7 +206,8 @@ export async function middleware(request: NextRequest) {
     // Locale home and the three legacy Turkish page slugs still have a real English
     // equivalent -> 301. Every other deep URL (blog, marketplace, routes ...) is gone.
     if (rest === '' || rest === '/' || LEGACY_PAGE_SLUGS[rest]) {
-      return NextResponse.redirect(new URL(`/${ACTIVE_LOCALE}${LEGACY_PAGE_SLUGS[rest] || ''}${search}`, origin), 301);
+      const target = LEGACY_PAGE_SLUGS[rest] ? `/${ACTIVE_LOCALE}${LEGACY_PAGE_SLUGS[rest]}` : '/';
+      return NextResponse.redirect(new URL(`${target}${search}`, origin), 301);
     }
     return goneResponse();
   }

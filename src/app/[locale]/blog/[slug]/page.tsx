@@ -273,7 +273,7 @@ export default async function BlogSlugPage({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/${locale}` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
       { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/${locale}/blog` },
       { '@type': 'ListItem', position: 3, name: post.title, item: `${SITE_URL}/${locale}/blog/${slug}` },
     ],

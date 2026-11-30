@@ -43,7 +43,7 @@ export async function GET() {
 
   let xml = URLSET_HEADER;
   for (const { path, priority } of STATIC_PATHS) {
-    xml += `  <url>\n    <loc>${escapeXml(`${SITE_URL}/en${path}`)}</loc>\n    <priority>${priority}</priority>\n  </url>\n`;
+    xml += `  <url>\n    <loc>${escapeXml(path ? `${SITE_URL}/en${path}` : `${SITE_URL}/`)}</loc>\n    <priority>${priority}</priority>\n  </url>\n`;
   }
   for (const p of posts || []) {
     const d = p.updated_at || p.created_at;

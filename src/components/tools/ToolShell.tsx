@@ -40,7 +40,7 @@ export function ToolShell({ title, intro, children, sections, faq, sources, rela
     <div className={t.pageFull}>
       <div className="max-w-3xl mx-auto px-4 py-8">
         <nav aria-label="Breadcrumb" className={`text-xs ${t.muted} mb-4`}>
-          <Link href="/en" className="hover:underline">Home</Link>
+          <Link href="/" className="hover:underline">Home</Link>
           {' / '}
           <Link href="/en/tools" className="hover:underline">Tools</Link>
           {' / '}

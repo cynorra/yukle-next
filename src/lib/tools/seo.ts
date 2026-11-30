@@ -36,7 +36,7 @@ export function toolJsonLd(opts: { slug: string; name: string; description: stri
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/en` },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
           { '@type': 'ListItem', position: 2, name: 'Tools', item: toolUrl() },
           { '@type': 'ListItem', position: 3, name: opts.name, item: url },
         ],

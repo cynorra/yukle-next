@@ -36,11 +36,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: t.home.heroDesc,
     authors: [{ name: 'Eren Şimşir', url: `${SITE_URL}/en/author/eren-simsir` }],
     alternates: {
-      canonical: `/${locale}`,
+      canonical: locale === 'en' ? '/' : `/${locale}`,
       languages: ['en'].reduce((acc, code) => {  // English-only site (2026-09-19): other locales 301 to /en
-        acc[code] = `/${code}`;
+        acc[code] = code === 'en' ? '/' : `/${code}`;
         return acc;
-      }, { 'x-default': '/en' } as Record<string, string>),
+      }, { 'x-default': '/' } as Record<string, string>),
       types: {
         // Loads RSS (marketplace-backed) was removed along with the
         // marketplace's public surface — don't advertise a feed that 404s.
@@ -81,7 +81,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       siteName: 'Loadly',
       title: `${t.home.heroTitle1} ${t.home.heroTitle2}`,
       description: t.home.heroDesc,
-      url: `${SITE_URL}/${locale}`,
+      url: locale === 'en' ? SITE_URL : `${SITE_URL}/${locale}`,
       images: [
         {
           url: '/logo.png',
@@ -141,7 +141,7 @@ export default async function LocalizedLayout({ children, params }: Props) {
     '@id': `${SITE_URL}/#website`,
     name: 'Loadly',
     alternateName: ['Loadly Logistics', 'Loadly App'],
-    url: `${SITE_URL}/${locale}/`,
+    url: `${SITE_URL}/`,
     description: t.home.heroDesc,
     inLanguage: locale,
   };
@@ -151,7 +151,7 @@ export default async function LocalizedLayout({ children, params }: Props) {
     '@type': 'Organization',
     '@id': `${SITE_URL}/#organization`,
     name: 'Loadly',
-    url: `${SITE_URL}/${locale}/`,
+    url: `${SITE_URL}/`,
     logo: `${SITE_URL}/logo.png`,
     description: t.home.heroDesc,
     areaServed: { '@type': 'Country', name: 'United States' },
