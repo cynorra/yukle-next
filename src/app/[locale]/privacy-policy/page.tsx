@@ -27,12 +27,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: {
       canonical: `${SITE_URL}/tr/privacy-policy`,
     },
-    openGraph: { locale: 'en_US', siteName: 'Loadly', images: [{ url: '/logo.png', width: 1200, height: 630, alt: 'Loadly' }],
+    openGraph: { locale: 'en_US', siteName: 'Loadly', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Loadly' }],
       title: 'KVKK Aydınlatma Metni | Loadly',
       description: 'Loadly platformu KVKK kişisel verilerin korunması aydınlatma metni.',
       url: `${SITE_URL}/tr/privacy-policy`,
     },
-    twitter: { card: 'summary_large_image', title: 'KVKK Aydınlatma Metni | Loadly', description: 'Loadly platformu KVKK kişisel verilerin korunması aydınlatma metni.', images: ['/logo.png'] },
+    twitter: { card: 'summary_large_image', title: 'KVKK Aydınlatma Metni | Loadly', description: 'Loadly platformu KVKK kişisel verilerin korunması aydınlatma metni.', images: ['/og-image.png'] },
   };
 }
 

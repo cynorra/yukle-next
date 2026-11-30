@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: 'Free Freight and Logistics Calculators',
   description: DESCRIPTION,
   alternates: { canonical: toolUrl() },
-  openGraph: { locale: 'en_US', siteName: 'Loadly', images: [{ url: '/logo.png', width: 1200, height: 630, alt: 'Loadly' }], title: 'Free Freight and Logistics Calculators | Loadly', description: DESCRIPTION, url: toolUrl() }, twitter: { card: 'summary_large_image', title: 'Free Freight and Logistics Calculators | Loadly', description: DESCRIPTION, images: ['/logo.png'] },
+  openGraph: { locale: 'en_US', siteName: 'Loadly', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Loadly' }], title: 'Free Freight and Logistics Calculators | Loadly', description: DESCRIPTION, url: toolUrl() }, twitter: { card: 'summary_large_image', title: 'Free Freight and Logistics Calculators | Loadly', description: DESCRIPTION, images: ['/og-image.png'] },
 };
 
 const TOOLS = [

@@ -793,7 +793,7 @@ export function BlogDetailClient({ post, locale, slug, relatedPosts = [] }: { po
 
         {/* RSS: the only subscription Loadly offers */}
         <p className={`mb-12 text-sm ${t.sub}`}>
-          New guides are listed in the <a href={`/${locale}/feed.xml`} className="text-accent font-bold underline underline-offset-2">RSS feed</a>.
+          New guides are listed in the <a href={`/${locale}/feed-1.xml`} className="text-accent font-bold underline underline-offset-2">RSS feed</a>.
         </p>
 
         {/* Footer Info */}

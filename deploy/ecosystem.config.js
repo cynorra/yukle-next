@@ -11,6 +11,7 @@ module.exports = {
       instances: 1,
       exec_mode: 'fork',
       autorestart: true,
+      time: true, // timestamp every log line
       max_memory_restart: '3500M',
       env: {
         NODE_ENV: 'production',

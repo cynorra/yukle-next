@@ -16,6 +16,7 @@ const STATIC_PATHS: Array<{ path: string; priority: string }> = [
   { path: '/tools/detention-fee-calculator', priority: '0.7' },
   { path: '/about', priority: '0.6' },
   { path: '/contact', priority: '0.6' },
+  { path: '/advertise', priority: '0.4' },
   { path: '/editorial-policy', priority: '0.6' },
   { path: '/author/eren-simsir', priority: '0.5' },
   { path: '/privacy', priority: '0.4' },

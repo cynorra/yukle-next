@@ -16,13 +16,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = 'Eren Şimşir founded and edits Loadly: background, how the freight and trucking guides are written from primary sources, and where to start.';
   const url = `${SITE_URL}/${canonicalLocale}/author/eren-simsir`;
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: {
       canonical: url,
     },
-    openGraph: { locale: 'en_US', siteName: 'Loadly', images: [{ url: '/logo.png', width: 1200, height: 630, alt: 'Loadly' }], type: 'profile', title: `${title}`, description, url },
-    twitter: { card: 'summary_large_image', title, description, images: ['/logo.png'] },
+    openGraph: { locale: 'en_US', siteName: 'Loadly', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Loadly' }], type: 'profile', title: `${title}`, description, url },
+    twitter: { card: 'summary_large_image', title, description, images: ['/og-image.png'] },
   };
 }
 

@@ -34,12 +34,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonical: `${SITE_URL}/${locale}/blog`,
       languages: languagesAlternates,
     },
-    openGraph: { locale: 'en_US', siteName: 'Loadly', images: [{ url: '/logo.png', width: 1200, height: 630, alt: 'Loadly' }],
+    openGraph: { locale: 'en_US', siteName: 'Loadly', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Loadly' }],
       title: t.title,
       description: t.description,
       url: `${SITE_URL}/${locale}/blog`,
     },
-    twitter: { card: 'summary_large_image', title: t.title, description: t.description, images: ['/logo.png'] },
+    twitter: { card: 'summary_large_image', title: t.title, description: t.description, images: ['/og-image.png'] },
   };
 }
 

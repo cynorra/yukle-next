@@ -84,7 +84,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       url: locale === 'en' ? SITE_URL : `${SITE_URL}/${locale}`,
       images: [
         {
-          url: '/logo.png',
+          url: '/og-image.png',
           width: 1200,
           height: 630,
           alt: 'Loadly',
@@ -95,7 +95,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       card: 'summary_large_image',
       title: `${t.home.heroTitle1} ${t.home.heroTitle2}`,
       description: t.home.heroDesc,
-      images: ['/logo.png'],
+      images: ['/og-image.png'],
     },
     // Google's favicon guidelines want a square icon whose size is a multiple of 48px
     // (icon-192.png = 4 x 48) plus a real /favicon.ico, which crawlers and browsers
