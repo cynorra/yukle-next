@@ -110,13 +110,13 @@ export default function Navbar() {
   }, []);
 
   const navLinks = user ? [
-    ...(profile?.role === 'shipper' ? [{ to: `/${locale}/create-load`, label: t.marketplace.postLoadBtn, icon: Package }] : []),
-    ...(profile?.role === 'driver' ? [{ to: `/${locale}/routes`, label: t.nav.routes, icon: Truck }] : []),
-    { to: `/${locale}/messages`, label: t.nav.messages, icon: MessageSquare },
-    { to: `/${locale}/blog`, label: t.nav.blog, icon: BookOpen },
-    { to: `/${locale}/dashboard`, label: t.nav.dashboard, icon: User },
+    ...(profile?.role === 'shipper' ? [{ to: `/en/create-load`, label: t.marketplace.postLoadBtn, icon: Package }] : []),
+    ...(profile?.role === 'driver' ? [{ to: `/en/routes`, label: t.nav.routes, icon: Truck }] : []),
+    { to: `/en/messages`, label: t.nav.messages, icon: MessageSquare },
+    { to: `/en/blog`, label: t.nav.blog, icon: BookOpen },
+    { to: `/en/dashboard`, label: t.nav.dashboard, icon: User },
   ] : [
-    { to: `/${locale}/blog`, label: t.nav.blog, icon: BookOpen }
+    { to: `/en/blog`, label: t.nav.blog, icon: BookOpen }
   ];
 
   const currentLang = LANGUAGES.find((l) => l.code === locale) || LANGUAGES[0];
@@ -197,7 +197,7 @@ export default function Navbar() {
             {user ? (
               <>
                 {profile && (
-                  <Link href={`/${locale}/profile`}>
+                  <Link href={`/en/profile`}>
                     <PointsBadge points={profile.points ?? 0} size="sm" />
                   </Link>
                 )}
@@ -213,7 +213,7 @@ export default function Navbar() {
                 <div className="h-5 w-[1px] bg-border-light dark:bg-border-dark mx-2 shrink-0" />
                 
                 <Link
-                  href={`/${locale}/user/${user.id}`}
+                  href={`/en/user/${user.id}`}
                   className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark hover:border-accent/30 transition-all group"
                 >
                   <User size={16} className="text-muted group-hover:text-accent" />
@@ -333,7 +333,7 @@ export default function Navbar() {
                       {t.nav.profile}
                     </div>
                     <Link
-                      href={`/${locale}/profile`}
+                      href={`/en/profile`}
                       onClick={() => setOpen(false)}
                       className="flex items-center gap-3 px-4 py-3 rounded-xl text-muted hover:text-fg"
                     >

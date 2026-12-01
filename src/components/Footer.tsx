@@ -19,36 +19,36 @@ export default function Footer({ locale }: { locale: Locale }) {
           <p className="text-xs text-muted/50 font-medium tracking-wider">loadlyapp.com</p>
         </div>
         <div className="flex flex-wrap justify-center gap-8 text-sm font-bold text-muted uppercase tracking-widest">
-          <Link000 href={`/${locale}/about`} className="hover:text-accent transition-colors">
+          <Link000 href={`/en/about`} className="hover:text-accent transition-colors">
             {t.nav.about}
           </Link000>
-          <Link000 href={`/${locale}/contact`} className="hover:text-accent transition-colors">
+          <Link000 href={`/en/contact`} className="hover:text-accent transition-colors">
             {t.nav.contact}
           </Link000>
           {/* The separate KVKK/GDPR link (/privacy-policy) is dropped: on the English-only
               site it just 307s to /privacy, so it was a duplicate of the link below. */}
-          <Link000 href={`/${locale}/privacy`} className="hover:text-accent transition-colors">
+          <Link000 href={`/en/privacy`} className="hover:text-accent transition-colors">
             {locale === 'en' ? 'Privacy Policy' : t.nav.privacy}
           </Link000>
-          <Link000 href={`/${locale}/terms`} className="hover:text-accent transition-colors">
+          <Link000 href={`/en/terms`} className="hover:text-accent transition-colors">
             {locale === 'en' ? 'Terms of Service' : t.nav.terms}
           </Link000>
-          <Link000 href={`/${locale}/advertise`} className="hover:text-accent transition-colors">
+          <Link000 href={`/en/advertise`} className="hover:text-accent transition-colors">
             {t.nav.reklam}
           </Link000>
-          <Link000 href={`/${locale}/tools`} className="hover:text-accent transition-colors">
+          <Link000 href={`/en/tools`} className="hover:text-accent transition-colors">
             {isTr ? 'Araçlar' : 'Free Tools'}
           </Link000>
-          <Link000 href={`/${locale}/editorial-policy`} className="hover:text-accent transition-colors">
+          <Link000 href={`/en/editorial-policy`} className="hover:text-accent transition-colors">
             {isTr ? 'Editoryal Politika' : 'Editorial Policy'}
           </Link000>
-          <Link000 href={`/${locale}/accessibility`} className="hover:text-accent transition-colors">
+          <Link000 href={`/en/accessibility`} className="hover:text-accent transition-colors">
             {isTr ? 'Erişilebilirlik' : 'Accessibility'}
           </Link000>
-          <Link000 href={`/${locale}/cookie-policy`} className="hover:text-accent transition-colors">
+          <Link000 href={`/en/cookie-policy`} className="hover:text-accent transition-colors">
             {isTr ? 'Çerez Politikası' : 'Cookie Policy'}
           </Link000>
-          <Link000 href={`/${locale}/sitemap`} className="hover:text-accent transition-colors">
+          <Link000 href={`/en/sitemap`} className="hover:text-accent transition-colors">
             {isTr ? 'Site Haritası' : 'Sitemap'}
           </Link000>
           <CookieSettingsButton label={isTr ? 'Çerez Ayarları' : 'Cookie Settings'} />
