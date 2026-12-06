@@ -6,6 +6,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Search, Calendar, User, ArrowRight } from 'lucide-react';
 import BlogCard from '@/components/blog/BlogCard';
+import AdsterraBanner from '@/components/AdsterraBanner';
 import type { BlogPost } from '@/types/database';
 import { useTranslation } from '@/hooks/useTranslation';
 import { BLOG_TRANSLATIONS } from '@/utils/blogTranslations';
@@ -169,6 +170,8 @@ export function BlogListClient({ posts }: Props) {
         </motion.div>
       )}
 
+      <AdsterraBanner unit="banner320x50" mobileOnly className="mb-8" />
+
       {/* Search & Topic Tabs Bar */}
       <div className="space-y-6 mb-12">
         {/* Search Input */}
@@ -234,6 +237,9 @@ export function BlogListClient({ posts }: Props) {
           <p className="text-muted">{t.noArticles}</p>
         </motion.div>
       )}
+
+      <AdsterraBanner unit="banner300x250" className="mt-12" />
+      <AdsterraBanner unit="native" className="mt-8" />
     </>
   );
 }
