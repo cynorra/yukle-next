@@ -3,18 +3,17 @@
 import Script from 'next/script';
 import { usePathname } from 'next/navigation';
 import { useAdsterraAllowed } from '@/hooks/useAdsterraAllowed';
+import { isAdExcluded } from '@/lib/adExclusions';
 
 // Second popunder zone (separate ad network from Adsterra). Own kill switch.
 // Same rules as the Adsterra tags: not on marketplace pages, and not once the
 // visitor has rejected cookies.
 const SECOND_POPUNDER_ENABLED = true;
-const EXCLUDED_SECTIONS = ['marketplace'];
 
 export default function SecondPopunder() {
   const allowed = useAdsterraAllowed();
   const pathname = usePathname() || '';
-  const section = pathname.split('/')[2] || '';
-  if (!SECOND_POPUNDER_ENABLED || !allowed || EXCLUDED_SECTIONS.includes(section)) return null;
+  if (!SECOND_POPUNDER_ENABLED || !allowed || isAdExcluded(pathname)) return null;
 
   return (
     <Script
