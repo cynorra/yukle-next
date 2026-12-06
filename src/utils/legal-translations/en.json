@@ -61,6 +61,12 @@
         "purpose": "Used by Google AdSense/DoubleClick to serve ads and measure ad performance based on your visits to this and other sites. Only set once you accept cookies.",
         "duration": "Varies by cookie, typically up to 13 months",
         "provider": "Google AdSense / DoubleClick (third-party, advertising)"
+      },
+      {
+        "name": "Adsterra advertising cookies",
+        "purpose": "Set by Adsterra's ad scripts to serve and measure ads and to detect invalid traffic. Not loaded if you reject cookies.",
+        "duration": "Varies, set by the provider",
+        "provider": "Adsterra (third-party, advertising)"
       }
     ],
     "rowsNote": "Google controls the exact list and lifetime of its own analytics and advertising cookies, and these can change without notice on our end — see Google's own cookie documentation for the current, authoritative list.",

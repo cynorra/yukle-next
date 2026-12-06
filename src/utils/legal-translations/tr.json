@@ -67,6 +67,12 @@
         "purpose": "Google AdSense/DoubleClick tarafından, bu ve diğer sitelerdeki ziyaretlerinize göre reklam sunmak ve reklam performansını ölçmek için kullanılır. Sadece çerezleri kabul ettiğinizde ayarlanır.",
         "duration": "Çereze göre değişir, genellikle en fazla 13 ay",
         "provider": "Google AdSense / DoubleClick (üçüncü taraf, reklam)"
+      },
+      {
+        "name": "Adsterra reklam çerezleri",
+        "purpose": "Adsterra reklam komut dosyaları tarafından reklam göstermek, ölçmek ve geçersiz trafiği tespit etmek için ayarlanır. Çerezleri reddederseniz yüklenmez.",
+        "duration": "Değişir, sağlayıcı belirler",
+        "provider": "Adsterra (üçüncü taraf, reklam)"
       }
     ],
     "rowsNote": "Google, kendi analitik ve reklam çerezlerinin tam listesini ve ömrünü kendisi kontrol eder ve bunlar bizim tarafımızdan haber verilmeden değişebilir — güncel, resmi liste için Google'ın kendi çerez dokümantasyonuna bakın.",

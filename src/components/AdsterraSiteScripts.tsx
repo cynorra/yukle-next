@@ -2,6 +2,7 @@
 
 import Script from 'next/script';
 import { usePathname } from 'next/navigation';
+import { useAdsterraAllowed } from '@/hooks/useAdsterraAllowed';
 
 // Site-wide Adsterra formats. Independent kill switches so either one can be
 // turned off with a one-line change.
@@ -12,9 +13,10 @@ const SOCIAL_BAR_ENABLED = true;
 const EXCLUDED_SECTIONS = ['marketplace'];
 
 export default function AdsterraSiteScripts() {
+  const allowed = useAdsterraAllowed();
   const pathname = usePathname() || '';
   const section = pathname.split('/')[2] || '';
-  if (EXCLUDED_SECTIONS.includes(section)) return null;
+  if (!allowed || EXCLUDED_SECTIONS.includes(section)) return null;
 
   return (
     <>
