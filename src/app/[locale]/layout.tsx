@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import CookieConsent from '@/components/CookieConsent';
 import AdSenseScript from '@/components/AdSenseScript';
 import AdsterraSiteScripts from '@/components/AdsterraSiteScripts';
+import SecondPopunder from '@/components/SecondPopunder';
 import FundingChoices from '@/components/FundingChoices';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 import { TRANSLATIONS, RTL_LOCALES } from '@/utils/translations';
@@ -253,6 +254,7 @@ export default async function LocalizedLayout({ children, params }: Props) {
         </noscript>
         <AdSenseScript />
         <AdsterraSiteScripts />
+        <SecondPopunder />
         <FundingChoices />
         <GoogleAnalytics />
 
