@@ -6,6 +6,7 @@ import { ScrollReveal } from '@/components/ui/scroll-reveal';
 import { createPublicClient } from '@/lib/supabase/public';
 import type { BlogPost } from '@/types/database';
 import { PostImage } from './_home/PostImage';
+import AdsterraBanner from '@/components/AdsterraBanner';
 
 import { CONTACT_EMAIL } from '@/lib/editorial';
 
@@ -398,6 +399,8 @@ export default async function HomePage({ params }: PageProps) {
         </div>
       </section>
 
+      <AdsterraBanner unit="banner320x50" mobileOnly className="px-4 pb-6" />
+
       {/* Featured */}
       {featured && (
         <section className="px-4 pb-6">
@@ -452,6 +455,8 @@ export default async function HomePage({ params }: PageProps) {
           </div>
         </section>
       )}
+
+      <AdsterraBanner unit="banner300x250" className="px-4 pb-12" />
 
       {/* Core Regulatory & Operations Hub (Direct Internal Link Mesh) */}
       <section className="border-t border-border-light bg-surface-light/40 px-4 py-20 dark:border-border-dark dark:bg-surface-dark/40">
@@ -550,6 +555,8 @@ export default async function HomePage({ params }: PageProps) {
           </div>
         </div>
       </section>
+
+      <AdsterraBanner unit="native" className="mx-auto max-w-6xl px-4 pb-12" />
 
       {/* Editor & Publication */}
       <section className="px-4 pb-20">
