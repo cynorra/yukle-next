@@ -1,13 +1,21 @@
 'use client';
 
 import Script from 'next/script';
+import { usePathname } from 'next/navigation';
 
 // Site-wide Adsterra formats. Independent kill switches so either one can be
 // turned off with a one-line change.
 const POPUNDER_ENABLED = true;
 const SOCIAL_BAR_ENABLED = true;
 
+// Path prefixes (after the locale segment) where these formats must not load.
+const EXCLUDED_SECTIONS = ['marketplace'];
+
 export default function AdsterraSiteScripts() {
+  const pathname = usePathname() || '';
+  const section = pathname.split('/')[2] || '';
+  if (EXCLUDED_SECTIONS.includes(section)) return null;
+
   return (
     <>
       {POPUNDER_ENABLED && (
