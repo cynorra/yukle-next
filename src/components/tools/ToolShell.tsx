@@ -4,6 +4,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Calculator } from 'lucide-react';
 import { useT } from '@/hooks/useT';
+import AdsterraBanner from '@/components/AdsterraBanner';
 
 export interface ToolSection {
   title: string;
@@ -55,7 +56,11 @@ export function ToolShell({ title, intro, children, sections, faq, sources, rela
           <p className={`text-sm ${t.sub} mt-2 leading-relaxed`}>{intro}</p>
         </header>
 
+        <AdsterraBanner unit="banner320x50" className="mb-6 sm:hidden" />
+
         <div className={`p-5 sm:p-6 rounded-2xl ${t.card} mb-8`}>{children}</div>
+
+        <AdsterraBanner unit="banner300x250" className="mb-8" />
 
         {sections.map((s) => (
           <section key={s.title} className="mb-8">
@@ -95,6 +100,8 @@ export function ToolShell({ title, intro, children, sections, faq, sources, rela
             ))}
           </ul>
         </section>
+
+        <AdsterraBanner unit="native" className="mb-8" />
 
         <section className="mb-8">
           <h2 className={`text-lg font-bold ${t.heading} mb-3`}>More free tools</h2>
