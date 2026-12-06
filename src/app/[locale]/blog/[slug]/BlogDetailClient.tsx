@@ -699,7 +699,7 @@ export function BlogDetailClient({ post, locale, slug, relatedPosts = [] }: { po
         )}
 
         {/* Content */}
-        <AdsterraBanner unit="banner320x50" className="mb-8 sm:hidden" />
+        <AdsterraBanner unit="banner320x50" mobileOnly className="mb-8" />
 
         <article className={`max-w-none mb-16 ${t.heading}`}>
           <div className="leading-relaxed text-lg">

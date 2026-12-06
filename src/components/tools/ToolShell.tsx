@@ -56,7 +56,7 @@ export function ToolShell({ title, intro, children, sections, faq, sources, rela
           <p className={`text-sm ${t.sub} mt-2 leading-relaxed`}>{intro}</p>
         </header>
 
-        <AdsterraBanner unit="banner320x50" className="mb-6 sm:hidden" />
+        <AdsterraBanner unit="banner320x50" mobileOnly className="mb-6" />
 
         <div className={`p-5 sm:p-6 rounded-2xl ${t.card} mb-8`}>{children}</div>
 

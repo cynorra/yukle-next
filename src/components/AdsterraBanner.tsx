@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 // Master switch: set to false (or remove the <AdsterraBanner> usages) to
 // take every Adsterra unit off the site.
@@ -19,11 +19,23 @@ export const ADSTERRA_UNITS = {
 interface Props {
   unit: keyof typeof ADSTERRA_UNITS;
   className?: string;
+  /** Render only below Tailwind's `sm` breakpoint (640px); nothing is mounted or loaded above it. */
+  mobileOnly?: boolean;
 }
 
-export default function AdsterraBanner({ unit, className = '' }: Props) {
+export default function AdsterraBanner({ unit, className = '', mobileOnly = false }: Props) {
   const u: Unit = ADSTERRA_UNITS[unit];
   const nativeRef = useRef<HTMLDivElement>(null);
+  const [matches, setMatches] = useState(!mobileOnly);
+
+  useEffect(() => {
+    if (!mobileOnly) return;
+    const mq = window.matchMedia('(max-width: 639px)');
+    const update = () => setMatches(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, [mobileOnly]);
 
   // Native banner renders into its own container, so it is injected in-page.
   useEffect(() => {
@@ -40,7 +52,7 @@ export default function AdsterraBanner({ unit, className = '' }: Props) {
     };
   }, [u]);
 
-  if (!ADSTERRA_ENABLED) return null;
+  if (!ADSTERRA_ENABLED || !matches) return null;
 
   if (u.kind === 'native') {
     return (
