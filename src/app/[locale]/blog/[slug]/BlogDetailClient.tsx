@@ -23,6 +23,7 @@ import {
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import AdBanner from '@/components/AdBanner';
+import AdsterraBanner from '@/components/AdsterraBanner';
 import { LtlDensityCalculator } from '@/components/tools/LtlDensityCalculator';
 import { TiedownCalculator } from '@/components/tools/TiedownCalculator';
 import { InsuranceRowSelector } from '@/components/tools/InsuranceRowSelector';
@@ -698,6 +699,8 @@ export function BlogDetailClient({ post, locale, slug, relatedPosts = [] }: { po
         )}
 
         {/* Content */}
+        <AdsterraBanner unit="banner320x50" className="mb-8 sm:hidden" />
+
         <article className={`max-w-none mb-16 ${t.heading}`}>
           <div className="leading-relaxed text-lg">
             {post.content && (post.content.trim().startsWith('<') || /<[a-z][\s\S]*>/i.test(post.content)) ? (
@@ -728,6 +731,10 @@ export function BlogDetailClient({ post, locale, slug, relatedPosts = [] }: { po
           format="rectangle"
           className="w-full mb-16"
         />
+
+        {/* Adsterra - end of article */}
+        <AdsterraBanner unit="banner300x250" className="mb-8" />
+        <AdsterraBanner unit="native" className="mb-16" />
 
         {/* Related Articles (internal linking / orphan-page prevention) */}
         {relatedPosts.length > 0 && (
