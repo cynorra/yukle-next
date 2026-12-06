@@ -74,6 +74,7 @@ export default function Page() {
 
         <AdsterraBanner unit="banner300x250" className="mt-8" />
         <ExtraBanner className="mt-8" />
+        <ExtraBanner zone="secondary" className="mt-8" />
 
         <p className="text-xs text-muted/60 mt-8 leading-relaxed">
           Results are estimates for planning. Your carrier, broker or contract decides the final charge.

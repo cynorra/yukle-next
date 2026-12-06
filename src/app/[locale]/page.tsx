@@ -558,7 +558,8 @@ export default async function HomePage({ params }: PageProps) {
       </section>
 
       <AdsterraBanner unit="native" className="mx-auto max-w-6xl px-4 pb-6" />
-      <ExtraBanner className="px-4 pb-12" />
+      <ExtraBanner className="px-4 pb-8" />
+      <ExtraBanner zone="secondary" className="px-4 pb-12" />
 
       {/* Editor & Publication */}
       <section className="px-4 pb-20">

@@ -8,6 +8,7 @@ import CookieConsent from '@/components/CookieConsent';
 import AdSenseScript from '@/components/AdSenseScript';
 import AdsterraSiteScripts from '@/components/AdsterraSiteScripts';
 import SecondPopunder from '@/components/SecondPopunder';
+import InPagePush from '@/components/InPagePush';
 import FundingChoices from '@/components/FundingChoices';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 import { TRANSLATIONS, RTL_LOCALES } from '@/utils/translations';
@@ -255,6 +256,7 @@ export default async function LocalizedLayout({ children, params }: Props) {
         <AdSenseScript />
         <AdsterraSiteScripts />
         <SecondPopunder />
+        <InPagePush />
         <FundingChoices />
         <GoogleAnalytics />
 

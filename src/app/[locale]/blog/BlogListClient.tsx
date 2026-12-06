@@ -242,6 +242,7 @@ export function BlogListClient({ posts }: Props) {
       <AdsterraBanner unit="banner300x250" className="mt-12" />
       <AdsterraBanner unit="native" className="mt-8" />
       <ExtraBanner className="mt-8" />
+      <ExtraBanner zone="secondary" className="mt-8" />
     </>
   );
 }
