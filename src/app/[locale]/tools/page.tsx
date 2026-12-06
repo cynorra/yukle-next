@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { toolUrl } from '@/lib/tools/seo';
 import AdsterraBanner from '@/components/AdsterraBanner';
+import ExtraBanner from '@/components/ExtraBanner';
 
 const DESCRIPTION =
   'Free freight calculators: LTL density, Federal Bridge Formula, rate per mile, dimensional weight, fuel cost and detention fees. No sign-up needed.';
@@ -72,6 +73,7 @@ export default function Page() {
         </ul>
 
         <AdsterraBanner unit="banner300x250" className="mt-8" />
+        <ExtraBanner className="mt-8" />
 
         <p className="text-xs text-muted/60 mt-8 leading-relaxed">
           Results are estimates for planning. Your carrier, broker or contract decides the final charge.

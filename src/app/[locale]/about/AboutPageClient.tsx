@@ -4,6 +4,8 @@ import { useT } from '@/hooks/useT';
 import { Info, Users, Leaf } from 'lucide-react';
 
 import { CONTACT_EMAIL } from '@/lib/editorial';
+import AdsterraBanner from '@/components/AdsterraBanner';
+import ExtraBanner from '@/components/ExtraBanner';
 interface AboutData {
   about: {
     title: string;
@@ -190,6 +192,9 @@ export function AboutPageClient({ data, locale }: Props) {
           <p className={`text-base ${t.muted} leading-relaxed`}>{extra.commitText}</p>
         </div>
 
+        <AdsterraBanner unit="banner300x250" className="mt-10" />
+        <AdsterraBanner unit="native" className="mt-8" />
+        <ExtraBanner className="mt-8" />
       </div>
     </div>
   );

@@ -7,6 +7,7 @@ import { createPublicClient } from '@/lib/supabase/public';
 import type { BlogPost } from '@/types/database';
 import { PostImage } from './_home/PostImage';
 import AdsterraBanner from '@/components/AdsterraBanner';
+import ExtraBanner from '@/components/ExtraBanner';
 
 import { CONTACT_EMAIL } from '@/lib/editorial';
 
@@ -556,7 +557,8 @@ export default async function HomePage({ params }: PageProps) {
         </div>
       </section>
 
-      <AdsterraBanner unit="native" className="mx-auto max-w-6xl px-4 pb-12" />
+      <AdsterraBanner unit="native" className="mx-auto max-w-6xl px-4 pb-6" />
+      <ExtraBanner className="px-4 pb-12" />
 
       {/* Editor & Publication */}
       <section className="px-4 pb-20">
