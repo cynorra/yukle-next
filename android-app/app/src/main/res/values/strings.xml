@@ -77,7 +77,6 @@
     <string name="moving_date_detail">Date: %1$s</string>
     <string name="moving_serves_detail">Serves: %1$s</string>
     <string name="moving_place_format" translatable="false">%1$s, %2$s</string>
-    <string name="ask_for_price">Ask for price</string>
     <string name="marketplace_tagline">Find freight loads and movers, anywhere.</string>
     <string name="moving_nav_badge">Home Moving</string>
     <string name="moving_banner_title">Home &amp; Office Moving</string>

@@ -59,7 +59,7 @@ public final class FreightMetrics {
 
     public static String formatPrice(Context ctx, Load load) {
         if (load == null || load.price == null || load.price <= 0) {
-            return ctx.getString(R.string.ask_for_price);
+            return ctx.getString(R.string.negotiable);
         }
         String symbol = currencySymbol(load.originCountry);
         return symbol + String.format(Locale.getDefault(), "%,.0f", load.price);

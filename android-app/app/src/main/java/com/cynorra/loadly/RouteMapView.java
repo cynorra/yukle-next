@@ -30,6 +30,7 @@ public class RouteMapView extends View {
     private GeoCoordResolver.LatLng origin;
     private GeoCoordResolver.LatLng dest;
 
+    private Runnable onRouteResolved;
     private float routeProgress = 1f;
     private ValueAnimator routeAnimator;
 
@@ -123,6 +124,16 @@ public class RouteMapView extends View {
         invalidate();
     }
 
+    /** Runs whenever the coordinates are (re)resolved. Set before {@link #setRoute}. */
+    public void setOnRouteResolved(Runnable listener) {
+        this.onRouteResolved = listener;
+    }
+
+    /** The distance shown on the map, in miles or km; 0 while unknown. */
+    public int estimatedDistance() {
+        return GeoCoordResolver.estimateRoadDistance(origin, dest, imperial);
+    }
+
     /** Bind route cities; resolves coordinates automatically and animates the arc in detail mode. */
     public void setRoute(String originCity, String originCountry,
                          String destCity, String destCountry,
@@ -139,6 +150,7 @@ public class RouteMapView extends View {
         GeoCoordResolver.LatLng fastD = GeoCoordResolver.lookupFast(destCity, destCountry);
         this.origin = fastO;
         this.dest = fastD;
+        if (onRouteResolved != null) onRouteResolved.run();
 
         if (routeChanged) {
             if (!compactMode) {
@@ -159,6 +171,7 @@ public class RouteMapView extends View {
             this.origin = o;
             this.dest = d;
             if (changed) invalidate();
+            if (onRouteResolved != null) onRouteResolved.run();
         });
     }
 

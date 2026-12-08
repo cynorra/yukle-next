@@ -263,7 +263,7 @@ public class LoadAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 priceText.setText(FreightMetrics.formatPrice(ctx, load));
                 priceText.setTextColor(ctx.getColor(R.color.accent));
             } else {
-                priceText.setText(ctx.getString(R.string.ask_for_price));
+                priceText.setText(ctx.getString(R.string.negotiable));
                 priceText.setTextColor(ctx.getColor(R.color.ink_muted));
             }
 

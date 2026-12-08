@@ -232,7 +232,7 @@
             app:layout_constraintBottom_toBottomOf="@id/weightChip"
             app:layout_constraintStart_toEndOf="@id/weightChip"
             app:layout_constraintTop_toTopOf="@id/weightChip"
-            tools:text="Ask for price" />
+            tools:text="Negotiable" />
 
         <TextView
             android:id="@+id/quickContactButton"

@@ -188,11 +188,7 @@ public class LoadDetailActivity extends AppCompatActivity {
         ((TextView) findViewById(R.id.routeText)).setText(getString(R.string.route_format, load.originCity, load.destinationCity));
 
         TextView priceText = findViewById(R.id.priceText);
-        if (load.price != null && load.price > 0) {
-            priceText.setText(FreightMetrics.formatPrice(this, load));
-        } else {
-            priceText.setText(R.string.negotiable);
-        }
+        priceText.setText(FreightMetrics.formatPrice(this, load));
 
         ((TextView) findViewById(R.id.titleText)).setText(load.title);
 
@@ -254,8 +250,17 @@ public class LoadDetailActivity extends AppCompatActivity {
 
         boolean imperial = FreightMetrics.isImperial(load.originCountry);
 
+        android.widget.EditText milesIn = findViewById(R.id.calcMilesInput);
         RouteMapView detailMap = findViewById(R.id.detailRouteMap);
         if (detailMap != null) {
+            detailMap.setOnRouteResolved(() -> {
+                int estimate = detailMap.estimatedDistance();
+                String typed = milesIn.getText().toString().trim();
+                if (estimate > 0 && (typed.isEmpty() || typed.equals(milesIn.getTag()))) {
+                    milesIn.setTag(String.valueOf(estimate));
+                    milesIn.setText(String.valueOf(estimate));
+                }
+            });
             detailMap.setCompactMode(false);
             detailMap.setTapHintLabel(getString(R.string.route_map_open_maps));
             detailMap.setRoute(load.originCity, load.originCountry,
@@ -272,6 +277,9 @@ public class LoadDetailActivity extends AppCompatActivity {
 
         View fmcsaBtn = findViewById(R.id.fmcsaCheckButton);
         if (fmcsaBtn != null) {
+            boolean usLane = "US".equalsIgnoreCase(load.originCountry)
+                    || "US".equalsIgnoreCase(load.destinationCountry);
+            fmcsaBtn.setVisibility(usLane ? View.VISIBLE : View.GONE);
             UiMotion.attachSpringPress(fmcsaBtn);
             FreightMetrics.BrokerId bid = FreightMetrics.extractBrokerId(load);
             fmcsaBtn.setOnClickListener(v -> {
@@ -309,7 +317,6 @@ public class LoadDetailActivity extends AppCompatActivity {
             calcHeader.setText(imperial ? R.string.pro_calc_title : R.string.pro_calc_title_metric);
         }
         android.widget.EditText payIn = findViewById(R.id.calcPayInput);
-        android.widget.EditText milesIn = findViewById(R.id.calcMilesInput);
         android.widget.EditText dhIn = findViewById(R.id.calcDeadheadInput);
         android.widget.EditText mpgIn = findViewById(R.id.calcMpgInput);
         android.widget.EditText fuelIn = findViewById(R.id.calcFuelInput);
@@ -319,18 +326,7 @@ public class LoadDetailActivity extends AppCompatActivity {
         if (payIn != null && load.price != null && load.price > 0) {
             payIn.setText(String.format(Locale.US, "%.0f", load.price));
         }
-        if (milesIn != null) {
-            milesIn.setHint(imperial ? R.string.pro_calc_miles_hint : R.string.pro_calc_km_hint);
-            GeoCoordResolver.resolveAsync(this, load.originCity, load.originCountry,
-                    load.destinationCity, load.destinationCountry, (o, d) -> {
-                        if (milesIn.getText().toString().trim().isEmpty()) {
-                            int estDist = GeoCoordResolver.estimateRoadDistance(o, d, imperial);
-                            if (estDist > 0) {
-                                milesIn.setText(String.valueOf(estDist));
-                            }
-                        }
-                    });
-        }
+        milesIn.setHint(imperial ? R.string.pro_calc_miles_hint : R.string.pro_calc_km_hint);
         if (mpgIn != null && !imperial) {
             mpgIn.setHint(R.string.pro_calc_kml_hint);
             mpgIn.setText("3.5");
