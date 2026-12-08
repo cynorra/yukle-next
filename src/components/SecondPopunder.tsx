@@ -8,7 +8,7 @@ import { isAdExcluded } from '@/lib/adExclusions';
 // Second popunder zone (separate ad network from Adsterra). Own kill switch.
 // Same rules as the Adsterra tags: not on marketplace pages, and not once the
 // visitor has rejected cookies.
-const SECOND_POPUNDER_ENABLED = true;
+const SECOND_POPUNDER_ENABLED = false;
 
 export default function SecondPopunder() {
   const allowed = useAdsterraAllowed();

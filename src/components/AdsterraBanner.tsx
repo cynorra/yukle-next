@@ -5,7 +5,7 @@ import { useAdsterraAllowed } from '@/hooks/useAdsterraAllowed';
 
 // Master switch: set to false (or remove the <AdsterraBanner> usages) to
 // take every Adsterra unit off the site.
-const ADSTERRA_ENABLED = true;
+const ADSTERRA_ENABLED = false;
 
 type IframeUnit = { kind: 'iframe'; key: string; width: number; height: number };
 type NativeUnit = { kind: 'native'; key: string };

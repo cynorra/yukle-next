@@ -6,7 +6,7 @@ import { useAdsterraAllowed } from '@/hooks/useAdsterraAllowed';
 // Banner zones from a second ad network. Own kill switch; same cookie-consent
 // rule as the Adsterra units. The network's loader places the ad next to its
 // own script element, so the script is appended inside this container.
-const EXTRA_BANNER_ENABLED = true;
+const EXTRA_BANNER_ENABLED = false;
 const EXTRA_BANNER_SRC = {
   primary:
     'https://fond-appointment.com/bqXYV.s/dkGXlm0bY/WAcv/ReYml9/uGZeUqlLkZP/Tlc/3kMpDbAnx/MzTvc/tlNjz/ckwLM/DVEIyxMIQ-',
