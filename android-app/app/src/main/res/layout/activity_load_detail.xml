@@ -3,6 +3,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -23,7 +24,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/back"
             android:src="@drawable/ic_back"
-            app:tint="@color/white" />
+            app:tint="@color/ink" />
 
         <TextView
             android:layout_width="0dp"
@@ -34,7 +35,7 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:text="@string/load_detail_title"
-            android:textColor="@color/white"
+            android:textColor="@color/ink"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -44,7 +45,7 @@
             android:layout_height="44dp"
             android:gravity="center"
             android:text="☆"
-            android:textColor="@color/white"
+            android:textColor="@color/ink"
             android:textSize="22sp"
             android:visibility="gone" />
 
@@ -56,7 +57,7 @@
             android:contentDescription="@string/share_load"
             android:src="@drawable/ic_share"
             android:visibility="gone"
-            app:tint="@color/white" />
+            app:tint="@color/ink" />
     </LinearLayout>
 
     <!-- Google AdMob Banner Ad (Publisher ID: pub-4674211063760769) -->
@@ -107,7 +108,7 @@
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
                 android:maxLines="2"
-                android:textColor="@color/white"
+                android:textColor="@color/ink"
                 android:textSize="22sp"
                 android:textStyle="bold"
                 tools:text="İstanbul → Berlin" />
@@ -117,7 +118,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:textColor="@color/primary_accent"
+                android:textColor="@color/accent"
                 android:textSize="18sp"
                 android:textStyle="bold"
                 tools:text="₺12.500" />
@@ -146,7 +147,7 @@
                     android:id="@+id/shipperText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/white"
+                    android:textColor="@color/ink"
                     android:textSize="15sp"
                     android:textStyle="bold"
                     tools:text="Yük sahibi: Acme Lojistik ✓" />
@@ -156,7 +157,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:textColor="@color/primary_accent"
+                    android:textColor="@color/accent"
                     android:textSize="14sp"
                     android:textStyle="bold"
                     tools:text="+90 224 443 00 24 • info@firma.com" />
@@ -172,10 +173,10 @@
                         android:layout_width="0dp"
                         android:layout_height="48dp"
                         android:layout_weight="1"
-                        android:backgroundTint="@color/primary_accent"
+                        android:backgroundTint="@color/accent"
                         android:text="@string/call_shipper"
                         android:textAllCaps="false"
-                        android:textColor="@color/black"
+                        android:textColor="@color/on_accent"
                         android:textStyle="bold" />
 
                     <Button
@@ -184,10 +185,10 @@
                         android:layout_height="48dp"
                         android:layout_marginStart="8dp"
                         android:layout_weight="1"
-                        android:backgroundTint="#24FFFFFF"
+                        android:backgroundTint="@color/surface_alt"
                         android:text="@string/contact_options_btn"
                         android:textAllCaps="false"
-                        android:textColor="@color/white"
+                        android:textColor="@color/ink"
                         android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
@@ -210,7 +211,7 @@
                     android:maxLines="1"
                     android:paddingHorizontal="6dp"
                     android:text="@string/pro_action_route"
-                    android:textColor="@color/white"
+                    android:textColor="@color/ink"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
@@ -226,7 +227,7 @@
                     android:maxLines="1"
                     android:paddingHorizontal="6dp"
                     android:text="@string/pro_action_verify_mc"
-                    android:textColor="#38BDF8"
+                    android:textColor="@color/info"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
@@ -242,7 +243,7 @@
                     android:maxLines="1"
                     android:paddingHorizontal="6dp"
                     android:text="@string/pro_action_taken"
-                    android:textColor="#F87171"
+                    android:textColor="@color/danger"
                     android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -263,7 +264,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/pro_calc_title"
-                    android:textColor="@color/white"
+                    android:textColor="@color/ink"
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
@@ -285,8 +286,8 @@
                         android:inputType="numberDecimal"
                         android:maxLines="1"
                         android:paddingHorizontal="10dp"
-                        android:textColor="@color/white"
-                        android:textColorHint="@color/text_muted"
+                        android:textColor="@color/ink"
+                        android:textColorHint="@color/ink_muted"
                         android:textSize="13sp" />
 
                     <EditText
@@ -301,8 +302,8 @@
                         android:inputType="numberDecimal"
                         android:maxLines="1"
                         android:paddingHorizontal="10dp"
-                        android:textColor="@color/white"
-                        android:textColorHint="@color/text_muted"
+                        android:textColor="@color/ink"
+                        android:textColorHint="@color/ink_muted"
                         android:textSize="13sp" />
 
                     <EditText
@@ -316,8 +317,8 @@
                         android:inputType="numberDecimal"
                         android:maxLines="1"
                         android:paddingHorizontal="10dp"
-                        android:textColor="@color/white"
-                        android:textColorHint="@color/text_muted"
+                        android:textColor="@color/ink"
+                        android:textColorHint="@color/ink_muted"
                         android:textSize="13sp" />
                 </LinearLayout>
 
@@ -341,8 +342,8 @@
                         android:maxLines="1"
                         android:paddingHorizontal="10dp"
                         android:text="6.5"
-                        android:textColor="@color/white"
-                        android:textColorHint="@color/text_muted"
+                        android:textColor="@color/ink"
+                        android:textColorHint="@color/ink_muted"
                         android:textSize="13sp" />
 
                     <EditText
@@ -358,8 +359,8 @@
                         android:maxLines="1"
                         android:paddingHorizontal="10dp"
                         android:text="3.85"
-                        android:textColor="@color/white"
-                        android:textColorHint="@color/text_muted"
+                        android:textColor="@color/ink"
+                        android:textColorHint="@color/ink_muted"
                         android:textSize="13sp" />
 
                     <TextView
@@ -367,13 +368,13 @@
                         android:layout_width="0dp"
                         android:layout_height="42dp"
                         android:layout_weight="1"
-                        android:background="@drawable/bg_segment_selected"
+                        android:background="@drawable/bg_button_accent"
                         android:ellipsize="end"
                         android:gravity="center"
                         android:maxLines="1"
                         android:paddingHorizontal="6dp"
                         android:text="@string/pro_calc_run"
-                        android:textColor="@color/black"
+                        android:textColor="@color/on_accent"
                         android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -384,7 +385,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:lineSpacingExtra="3dp"
-                    android:textColor="#34D399"
+                    android:textColor="@color/success"
                     android:textSize="13sp"
                     android:textStyle="bold"
                     android:visibility="gone" />
@@ -395,7 +396,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
-                android:textColor="@color/white"
+                android:textColor="@color/ink"
                 android:textSize="16sp"
                 android:textStyle="bold"
                 tools:text="Genel kargo yükü" />
@@ -408,8 +409,8 @@
                 android:autoLink="phone|email|web"
                 android:linksClickable="true"
                 android:lineSpacingExtra="3dp"
-                android:textColor="@color/text_muted"
-                android:textColorLink="@color/primary_accent"
+                android:textColor="@color/ink_muted"
+                android:textColorLink="@color/accent"
                 android:textSize="14sp"
                 tools:text="Açıklama metni burada gösterilir." />
 
@@ -417,14 +418,14 @@
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginVertical="16dp"
-                android:background="#22FFFFFF" />
+                android:background="@color/line" />
 
             <TextView
                 android:id="@+id/weightText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
-                android:textColor="@color/text_muted"
+                android:textColor="@color/ink_muted"
                 android:textSize="14sp"
                 tools:text="Ağırlık: 12 Ton" />
 
@@ -433,7 +434,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
-                android:textColor="@color/text_muted"
+                android:textColor="@color/ink_muted"
                 android:textSize="14sp"
                 tools:text="Araç tipi: TIR" />
 
@@ -442,7 +443,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
-                android:textColor="@color/text_muted"
+                android:textColor="@color/ink_muted"
                 android:textSize="14sp"
                 tools:text="İlan tarihi: 12 Ağustos 2026" />
 
@@ -460,7 +461,7 @@
                     android:layout_height="wrap_content"
                     android:lineSpacingExtra="2dp"
                     android:text="@string/kvkk_external_notice"
-                    android:textColor="@color/text_muted"
+                    android:textColor="@color/ink_muted"
                     android:textSize="12sp" />
 
                 <TextView
@@ -470,7 +471,7 @@
                     android:layout_marginTop="8dp"
                     android:paddingVertical="4dp"
                     android:text="@string/kvkk_report_remove_action"
-                    android:textColor="@color/primary_accent"
+                    android:textColor="@color/accent"
                     android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -494,7 +495,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/load_not_found"
-            android:textColor="@color/text_muted"
+            android:textColor="@color/ink_muted"
             android:textSize="14sp" />
 
         <Button
@@ -502,9 +503,9 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:backgroundTint="@color/primary_accent"
+            android:backgroundTint="@color/accent"
             android:text="@string/retry"
-            android:textColor="@color/black"
+            android:textColor="@color/on_accent"
             android:visibility="gone" />
     </LinearLayout>
 

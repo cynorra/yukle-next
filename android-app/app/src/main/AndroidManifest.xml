@@ -3,21 +3,8 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
-
-    <!-- Without this, Android implies android.hardware.location as a REQUIRED
-         feature just from requesting the two permissions above, which silently
-         drops every device with no location hardware (some tablets, TVs,
-         budget phones) from the Play Store catalog. Location here is only used
-         for on-device city detection (Geocoder) to pick an FCM country topic -
-         the app works fine with no location at all, it just won't tailor push
-         notifications by country. -->
-    <uses-feature android:name="android.hardware.location" android:required="false" />
-    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
-    <uses-feature android:name="android.hardware.location.network" android:required="false" />
 
     <queries>
         <intent>
@@ -60,7 +47,7 @@
             android:resource="@mipmap/ic_launcher" />
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_color"
-            android:resource="@color/primary_accent" />
+            android:resource="@color/accent" />
 
         <service
             android:name=".FcmService"
@@ -103,26 +90,7 @@
         </activity>
 
         <activity
-            android:name=".MovingActivity"
-            android:exported="false"
-            android:configChanges="orientation|screenSize|keyboardHidden"
-            android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
             android:name=".LoadDetailActivity"
-            android:exported="false"
-            android:configChanges="orientation|screenSize|keyboardHidden"
-            android:screenOrientation="portrait" />
-
-        <activity
-            android:name=".CarrierVerificationActivity"
-            android:exported="false"
-            android:configChanges="orientation|screenSize|keyboardHidden"
-            android:screenOrientation="portrait" />
-
-        <activity
-            android:name=".CarrierReviewsActivity"
             android:exported="false"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:screenOrientation="portrait" />

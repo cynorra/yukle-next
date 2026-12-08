@@ -1,19 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Base application theme: Silent Vector Quiet Luxury Light -->
     <style name="Theme.Loadly" parent="Theme.MaterialComponents.Light.NoActionBar">
-        <item name="colorPrimary">@color/sv_primary</item>
-        <item name="colorPrimaryVariant">@color/sv_primary_container</item>
-        <item name="colorOnPrimary">@color/sv_on_primary</item>
-        <item name="colorSecondary">@color/sv_secondary</item>
-        <item name="colorSecondaryVariant">@color/sv_secondary</item>
-        <item name="colorOnSecondary">@color/sv_on_secondary</item>
-        <item name="android:statusBarColor">@color/sv_background</item>
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorPrimaryVariant">@color/accent</item>
+        <item name="colorOnPrimary">@color/on_accent</item>
+        <item name="colorSecondary">@color/accent</item>
+        <item name="colorSecondaryVariant">@color/accent</item>
+        <item name="colorOnSecondary">@color/on_accent</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">@color/bg</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:navigationBarColor">@color/sv_background</item>
-        <item name="android:windowBackground">@color/sv_background</item>
-        <item name="android:textColorPrimary">@color/sv_on_surface</item>
-        <item name="android:textColorSecondary">@color/sv_on_surface_variant</item>
+        <item name="android:navigationBarColor">@color/surface</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:textColorSecondary">@color/ink_soft</item>
+        <item name="materialButtonStyle">@style/Widget.Loadly.Button</item>
     </style>
 
     <style name="Theme.Loadly.Splash" parent="Theme.SplashScreen">
@@ -29,27 +32,51 @@
         <item name="android:windowFullscreen">true</item>
     </style>
 
-    <style name="MovingTab">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginEnd">6dp</item>
-        <item name="android:background">@drawable/sv_pill_white</item>
-        <item name="android:paddingHorizontal">14dp</item>
-        <item name="android:paddingVertical">8dp</item>
-        <item name="android:textColor">@color/sv_on_surface_variant</item>
-        <item name="android:textSize">13sp</item>
+    <style name="Widget.Loadly.Button" parent="Widget.MaterialComponents.Button.UnelevatedButton">
+        <item name="cornerRadius">12dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
         <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="MovingField">
+    <style name="Pill">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">36dp</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:background">@drawable/bg_segment_idle</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:textColor">@color/ink_soft</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <style name="ScreenTitle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Field" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">8dp</item>
-        <item name="android:background">@drawable/sv_input</item>
-        <item name="android:paddingHorizontal">12dp</item>
-        <item name="android:paddingVertical">12dp</item>
-        <item name="android:textColor">@color/sv_on_surface</item>
-        <item name="android:textColorHint">@color/sv_outline</item>
-        <item name="android:textSize">14sp</item>
+        <item name="android:layout_marginTop">10dp</item>
+        <item name="boxBackgroundColor">@color/surface</item>
+    </style>
+
+    <style name="MenuRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textSize">15sp</item>
     </style>
 </resources>

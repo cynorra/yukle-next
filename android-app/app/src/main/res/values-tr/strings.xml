@@ -151,4 +151,35 @@
     <string name="pro_calc_result">Brüt: %1$s%2$s/%3$s • Yakıt: %1$s%4$s\nNet Kâr: %1$s%5$s (%1$s%6$s/%3$s net)</string>
     <string name="route_map_open_maps">Haritada Aç ↗</string>
     <string name="route_map_cd">Rota haritası önizlemesi</string>
+    <string name="nav_loads">Yükler</string>
+    <string name="nav_moving">Taşınma</string>
+    <string name="nav_post">İlan Ver</string>
+    <string name="nav_more">Menü</string>
+    <string name="freight_title">Yük ilanları</string>
+    <string name="saved_chip">★ Kayıtlı</string>
+    <string name="saved_chip_count">★ Kayıtlı (%1$d)</string>
+    <string name="scope_all_countries">Tüm ülkeler</string>
+    <string name="post_title">İlan ver</string>
+    <string name="post_subtitle">Nakliyeciler sizi doğrudan telefonla arar.</string>
+    <string name="post_moving_cta">Eşyamı taşıtacağım: ilan ver</string>
+    <string name="post_freight_title">Ticari yük mü taşıtacaksınız?</string>
+    <string name="post_freight_sub">loadlyapp.com üzerinden yayınlayın (giriş gerekir)</string>
+    <string name="post_size_label">Ev büyüklüğü</string>
+    <string name="post_phone_label">Telefon numaranız</string>
+    <string name="post_invalid_phone">Geçerli bir telefon numarası girin.</string>
+    <string name="more_saved">Kayıtlı yükler</string>
+    <string name="more_notifications">Yeni ilan bildirimleri</string>
+    <string name="more_country">Ülke: %1$s</string>
+    <string name="more_list_company">Nakliye firmamı listele</string>
+    <string name="more_support">Destek ile iletişim</string>
+    <string name="more_version">Loadly %1$s</string>
+    <string name="list_company_subject">Nakliye firmamı Loadly\'de listeleyin</string>
+    <string-array name="move_sizes">
+        <item>Stüdyo</item>
+        <item>1+1</item>
+        <item>2+1</item>
+        <item>3+1</item>
+        <item>4+1 ve üzeri</item>
+        <item>Ofis</item>
+    </string-array>
 </resources>

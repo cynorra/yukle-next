@@ -60,7 +60,10 @@ public class SplashActivity extends AppCompatActivity {
     private void navigateToMain() {
         if (navigated) return;
         navigated = true;
-        startActivity(new Intent(SplashActivity.this, MarketplaceActivity.class));
+        Intent next = new Intent(SplashActivity.this, MarketplaceActivity.class);
+        next.setData(getIntent().getData());
+        if (getIntent().getExtras() != null) next.putExtras(getIntent().getExtras());
+        startActivity(next);
         finish();
         overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
     }

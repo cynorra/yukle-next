@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView style="@style/ScreenTitle" android:text="@string/nav_more" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_moving_banner"
+            android:orientation="vertical">
+
+            <TextView android:id="@+id/rowSaved" style="@style/MenuRow" android:text="@string/more_saved" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/notifSwitch"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:paddingHorizontal="16dp"
+                android:text="@string/more_notifications"
+                android:textColor="@color/ink"
+                android:textSize="15sp" />
+
+            <TextView android:id="@+id/rowCountry" style="@style/MenuRow" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_moving_banner"
+            android:orientation="vertical">
+
+            <TextView android:id="@+id/rowListCompany" style="@style/MenuRow" android:text="@string/more_list_company" />
+            <TextView android:id="@+id/rowSupport" style="@style/MenuRow" android:text="@string/more_support" />
+            <TextView android:id="@+id/rowRemove" style="@style/MenuRow" android:text="@string/kvkk_report_remove_action" />
+            <TextView android:id="@+id/rowPrivacy" style="@style/MenuRow" android:text="@string/moving_kvkk_link_label" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/versionText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:textColor="@color/ink_muted"
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>

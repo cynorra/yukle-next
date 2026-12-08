@@ -234,7 +234,6 @@ public class LoadAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         private final TextView weightChip;
         private final TextView priceText;
         private final TextView quickContactButton;
-        private final RouteMapView miniRouteMap;
 
         LoadViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -250,10 +249,6 @@ public class LoadAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             weightChip = itemView.findViewById(R.id.weightChip);
             priceText = itemView.findViewById(R.id.priceText);
             quickContactButton = itemView.findViewById(R.id.quickContactButton);
-            miniRouteMap = itemView.findViewById(R.id.miniRouteMap);
-            if (miniRouteMap != null) {
-                miniRouteMap.setCompactMode(true);
-            }
         }
 
         void bind(Load load, OnLoadClickListener listener, Map<String, String> truckLabels) {
@@ -264,19 +259,12 @@ public class LoadAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             destCity.setText(orDash(load.destinationCity));
             destSub.setText(orDash(load.destinationCountry));
 
-            if (miniRouteMap != null) {
-                miniRouteMap.setRoute(
-                        load.originCity, load.originCountry,
-                        load.destinationCity, load.destinationCountry,
-                        FreightMetrics.isImperial(load.originCountry));
-            }
-
             if (load.price != null && load.price > 0) {
                 priceText.setText(FreightMetrics.formatPrice(ctx, load));
-                priceText.setTextColor(ctx.getColor(R.color.primary_accent));
+                priceText.setTextColor(ctx.getColor(R.color.accent));
             } else {
                 priceText.setText(ctx.getString(R.string.ask_for_price));
-                priceText.setTextColor(ctx.getColor(R.color.text_muted));
+                priceText.setTextColor(ctx.getColor(R.color.ink_muted));
             }
 
             String truckLabel = load.requiredTruckType != null
@@ -298,11 +286,11 @@ public class LoadAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             if (bookmarkButton != null) {
                 boolean saved = LoadPreferences.isBookmarked(ctx, load.id);
                 bookmarkButton.setText(saved ? "★" : "☆");
-                bookmarkButton.setTextColor(ctx.getColor(saved ? R.color.primary_accent : R.color.text_muted));
+                bookmarkButton.setTextColor(ctx.getColor(saved ? R.color.accent : R.color.ink_muted));
                 bookmarkButton.setOnClickListener(v -> {
                     boolean nowSaved = LoadPreferences.toggleBookmark(ctx, load);
                     bookmarkButton.setText(nowSaved ? "★" : "☆");
-                    bookmarkButton.setTextColor(ctx.getColor(nowSaved ? R.color.primary_accent : R.color.text_muted));
+                    bookmarkButton.setTextColor(ctx.getColor(nowSaved ? R.color.accent : R.color.ink_muted));
                     UiMotion.popStar(bookmarkButton);
                 });
             }

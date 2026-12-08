@@ -155,4 +155,35 @@
     <string name="pro_calc_result">Gross: %1$s%2$s/%3$s • Fuel: %1$s%4$s\nNet Profit: %1$s%5$s (%1$s%6$s/%3$s net)</string>
     <string name="route_map_open_maps">Open Maps ↗</string>
     <string name="route_map_cd">Route map preview</string>
+    <string name="nav_loads">Loads</string>
+    <string name="nav_moving">Moving</string>
+    <string name="nav_post">Post</string>
+    <string name="nav_more">Menu</string>
+    <string name="freight_title">Freight loads</string>
+    <string name="saved_chip">★ Saved</string>
+    <string name="saved_chip_count">★ Saved (%1$d)</string>
+    <string name="scope_all_countries">All countries</string>
+    <string name="post_title">Post a request</string>
+    <string name="post_subtitle">Movers and carriers contact you directly by phone.</string>
+    <string name="post_moving_cta">I need a move: post a request</string>
+    <string name="post_freight_title">Shipping commercial freight?</string>
+    <string name="post_freight_sub">Post it on loadlyapp.com (sign-in required)</string>
+    <string name="post_size_label">Home size</string>
+    <string name="post_phone_label">Your phone number</string>
+    <string name="post_invalid_phone">Enter a valid phone number.</string>
+    <string name="more_saved">Saved loads</string>
+    <string name="more_notifications">New listing notifications</string>
+    <string name="more_country">Country: %1$s</string>
+    <string name="more_list_company">List my moving company</string>
+    <string name="more_support">Contact support</string>
+    <string name="more_version">Loadly %1$s</string>
+    <string name="list_company_subject">List my moving company on Loadly</string>
+    <string-array name="move_sizes">
+        <item>Studio</item>
+        <item>1 bedroom</item>
+        <item>2 bedrooms</item>
+        <item>3 bedrooms</item>
+        <item>4+ bedrooms</item>
+        <item>Office</item>
+    </string-array>
 </resources>

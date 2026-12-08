@@ -41,6 +41,7 @@ public class LoadDetailActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_load_detail);
+        Ui.applySystemInsets(findViewById(R.id.root));
 
         ImageButton backButton = findViewById(R.id.backButton);
         backButton.setOnClickListener(v -> finish());
@@ -187,9 +188,8 @@ public class LoadDetailActivity extends AppCompatActivity {
         ((TextView) findViewById(R.id.routeText)).setText(getString(R.string.route_format, load.originCity, load.destinationCity));
 
         TextView priceText = findViewById(R.id.priceText);
-        if (load.price != null) {
-            String currency = "TR".equalsIgnoreCase(load.originCountry) || "Türkiye".equalsIgnoreCase(load.originCountry) || "Turkey".equalsIgnoreCase(load.originCountry) ? "₺" : "$";
-            priceText.setText(getString(R.string.price_format, currency, String.format(Locale.getDefault(), "%,.0f", load.price)));
+        if (load.price != null && load.price > 0) {
+            priceText.setText(FreightMetrics.formatPrice(this, load));
         } else {
             priceText.setText(R.string.negotiable);
         }
@@ -243,11 +243,11 @@ public class LoadDetailActivity extends AppCompatActivity {
             bmBtn.setVisibility(View.VISIBLE);
             boolean saved = LoadPreferences.isBookmarked(this, load.id);
             bmBtn.setText(saved ? "★" : "☆");
-            bmBtn.setTextColor(getColor(saved ? R.color.primary_accent : R.color.white));
+            bmBtn.setTextColor(getColor(saved ? R.color.accent : R.color.ink));
             bmBtn.setOnClickListener(v -> {
                 boolean now = LoadPreferences.toggleBookmark(this, load);
                 bmBtn.setText(now ? "★" : "☆");
-                bmBtn.setTextColor(getColor(now ? R.color.primary_accent : R.color.white));
+                bmBtn.setTextColor(getColor(now ? R.color.accent : R.color.ink));
                 UiMotion.popStar(bmBtn);
             });
         }
@@ -356,7 +356,7 @@ public class LoadDetailActivity extends AppCompatActivity {
                             String.format(Locale.getDefault(), "%,.0f", r.netProfit),
                             String.format(Locale.getDefault(), "%.2f", r.netPerUnit));
                     resText.setText(out);
-                    resText.setTextColor(r.netProfit >= 0 ? 0xFF34D399 : 0xFFF87171);
+                    resText.setTextColor(getColor(r.netProfit >= 0 ? R.color.success : R.color.danger));
                     UiMotion.revealSmooth(resText);
                 } catch (Exception e) {
                     android.widget.Toast.makeText(this, R.string.pro_calc_missing_input, android.widget.Toast.LENGTH_SHORT).show();
