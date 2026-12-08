@@ -277,8 +277,8 @@ public class LoadDetailActivity extends AppCompatActivity {
 
         View fmcsaBtn = findViewById(R.id.fmcsaCheckButton);
         if (fmcsaBtn != null) {
-            boolean usLane = "US".equalsIgnoreCase(load.originCountry)
-                    || "US".equalsIgnoreCase(load.destinationCountry);
+            boolean usLane = FreightMetrics.isUnitedStates(load.originCountry)
+                    || FreightMetrics.isUnitedStates(load.destinationCountry);
             fmcsaBtn.setVisibility(usLane ? View.VISIBLE : View.GONE);
             UiMotion.attachSpringPress(fmcsaBtn);
             FreightMetrics.BrokerId bid = FreightMetrics.extractBrokerId(load);

@@ -29,6 +29,8 @@ public class RouteMapView extends View {
     private String tapHintLabel = "";
     private GeoCoordResolver.LatLng origin;
     private GeoCoordResolver.LatLng dest;
+    /** False while either end is only a country centre: no distance is shown then. */
+    private boolean citiesKnown;
 
     private Runnable onRouteResolved;
     private float routeProgress = 1f;
@@ -131,7 +133,7 @@ public class RouteMapView extends View {
 
     /** The distance shown on the map, in miles or km; 0 while unknown. */
     public int estimatedDistance() {
-        return GeoCoordResolver.estimateRoadDistance(origin, dest, imperial);
+        return citiesKnown ? GeoCoordResolver.estimateRoadDistance(origin, dest, imperial) : 0;
     }
 
     /** Bind route cities; resolves coordinates automatically and animates the arc in detail mode. */
@@ -150,6 +152,8 @@ public class RouteMapView extends View {
         GeoCoordResolver.LatLng fastD = GeoCoordResolver.lookupFast(destCity, destCountry);
         this.origin = fastO;
         this.dest = fastD;
+        this.citiesKnown = GeoCoordResolver.isCityKnown(originCity, originCountry)
+                && GeoCoordResolver.isCityKnown(destCity, destCountry);
         if (onRouteResolved != null) onRouteResolved.run();
 
         if (routeChanged) {
@@ -170,6 +174,10 @@ public class RouteMapView extends View {
                     || Math.abs(this.dest.lat - d.lat) > 0.05);
             this.origin = o;
             this.dest = d;
+            boolean known = GeoCoordResolver.isCityKnown(originCity, originCountry)
+                    && GeoCoordResolver.isCityKnown(destCity, destCountry);
+            changed |= known != citiesKnown;
+            citiesKnown = known;
             if (changed) invalidate();
             if (onRouteResolved != null) onRouteResolved.run();
         });
@@ -314,7 +322,8 @@ public class RouteMapView extends View {
         // 6. Labels & Pills
         if (compactMode) {
             // Single clean distance pill at bottom center of mini-map
-            String distText = GeoCoordResolver.formatDistanceShort(origin, dest, imperial);
+            String distText = citiesKnown
+                    ? GeoCoordResolver.formatDistanceShort(origin, dest, imperial) : "";
             if (!distText.isEmpty()) {
                 pillTextPaint.setTextSize(9.5f * dp);
                 float tw = pillTextPaint.measureText(distText);
@@ -331,7 +340,8 @@ public class RouteMapView extends View {
             }
         } else {
             // Top-left floating glass distance & ETA pill
-            String distEta = GeoCoordResolver.formatDistanceAndEta(origin, dest, imperial);
+            String distEta = citiesKnown
+                    ? GeoCoordResolver.formatDistanceAndEta(origin, dest, imperial) : "";
             if (!distEta.isEmpty()) {
                 drawPill(canvas, distEta, 10f * dp, 10f * dp, 11f * dp, 0xFFF3F4F6, dp);
             }
