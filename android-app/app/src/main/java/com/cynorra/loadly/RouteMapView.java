@@ -2,49 +2,25 @@ package com.cynorra.loadly;
 
 import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.DashPathEffect;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PathMeasure;
-import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Shader;
-import android.os.Handler;
-import android.os.Looper;
 import android.util.AttributeSet;
-import android.util.LruCache;
 import android.view.View;
 import android.view.animation.DecelerateInterpolator;
 
 import androidx.annotation.Nullable;
 
-import java.io.InputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-
 /**
- * 2027+ Minimalist Dark Route Map Preview (zero API keys, zero WebView bloat).
- * - Compact mode (feed cards): 0ms pure-Canvas dark radar grid + true geographic bearing Bezier arc + distance badge.
- * - Detail mode (load detail): Async CartoDB Dark Matter map tiles behind an animated glowing Bezier route + city pills.
+ * Offline route preview drawn on Canvas: dark grid, an arc that keeps the real
+ * bearing between the two cities, and distance/ETA. No map tiles, no API key.
  */
 public class RouteMapView extends View {
-
-    private static final LruCache<String, Bitmap> TILE_CACHE = new LruCache<String, Bitmap>(48) {
-        @Override
-        protected int sizeOf(String key, Bitmap value) {
-            return 1;
-        }
-    };
-    private static final ExecutorService TILE_EXEC = Executors.newFixedThreadPool(3);
-    private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
     private boolean compactMode = false;
     private boolean imperial = false;
@@ -57,17 +33,10 @@ public class RouteMapView extends View {
     private float routeProgress = 1f;
     private ValueAnimator routeAnimator;
 
-    // Tile state for detail mode
-    private int tileZoom = 4;
-    private double centerMercX = 0;
-    private double centerMercY = 0;
-    private final Map<String, Bitmap> activeTiles = new HashMap<>();
     private String currentRouteKey = "";
 
     private final Paint bgPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint gridPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint tilePaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
-    private final Paint vignettePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint routeGlowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint routeLinePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint routeDashPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -79,7 +48,6 @@ public class RouteMapView extends View {
     private final Paint pillBgPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint pillStrokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint pillTextPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint subTextPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint borderPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     private final Path fullPath = new Path();
@@ -87,7 +55,6 @@ public class RouteMapView extends View {
     private final Path clipPath = new Path();
     private final RectF boundsRect = new RectF();
     private final RectF pillRect = new RectF();
-    private final Rect tileDestRect = new Rect();
 
     public RouteMapView(Context context) {
         super(context);
@@ -141,8 +108,6 @@ public class RouteMapView extends View {
         pillTextPaint.setColor(0xFFF3F4F6);
         pillTextPaint.setFakeBoldText(true);
 
-        subTextPaint.setColor(0x99CBD5E1);
-
         borderPaint.setStyle(Paint.Style.STROKE);
         borderPaint.setStrokeWidth(1f * dp);
         borderPaint.setColor(0x22FFFFFF);
@@ -176,7 +141,6 @@ public class RouteMapView extends View {
         this.dest = fastD;
 
         if (routeChanged) {
-            activeTiles.clear();
             if (!compactMode) {
                 animateRouteArc();
             } else {
@@ -184,9 +148,6 @@ public class RouteMapView extends View {
             }
         }
 
-        if (!compactMode && origin != null && dest != null) {
-            loadDarkMapTiles(newKey);
-        }
         invalidate();
 
         // Async refine via Geocoder if an obscure city wasn't in our 250+ hub table
@@ -197,10 +158,7 @@ public class RouteMapView extends View {
                     || Math.abs(this.dest.lat - d.lat) > 0.05);
             this.origin = o;
             this.dest = d;
-            if (changed) {
-                if (!compactMode) loadDarkMapTiles(newKey);
-                invalidate();
-            }
+            if (changed) invalidate();
         });
     }
 
@@ -218,106 +176,9 @@ public class RouteMapView extends View {
     }
 
     @Override
-    protected void onSizeChanged(int w, int h, int oldw, int oldh) {
-        super.onSizeChanged(w, h, oldw, oldh);
-        if (!compactMode && origin != null && dest != null && w > 0 && h > 0) {
-            loadDarkMapTiles(currentRouteKey);
-        }
-    }
-
-    @Override
     protected void onDetachedFromWindow() {
         if (routeAnimator != null) routeAnimator.cancel();
         super.onDetachedFromWindow();
-    }
-
-    // --- Web Mercator helpers ---
-    private static double lngToMercX(double lng, int zoom) {
-        return ((lng + 180.0) / 360.0) * (1 << zoom);
-    }
-
-    private static double latToMercY(double lat, int zoom) {
-        double clamped = Math.max(-82.0, Math.min(82.0, lat));
-        double rad = Math.toRadians(clamped);
-        return (1.0 - Math.log(Math.tan(rad) + 1.0 / Math.cos(rad)) / Math.PI) / 2.0 * (1 << zoom);
-    }
-
-    private void computeMapCamera(int w, int h) {
-        if (origin == null || dest == null || w <= 0 || h <= 0) return;
-        double padX = w * 0.56;
-        double padY = h * 0.52;
-        int bestZ = 2;
-        for (int z = 8; z >= 2; z--) {
-            double dx = Math.abs(lngToMercX(dest.lng, z) - lngToMercX(origin.lng, z)) * 256.0;
-            double dy = Math.abs(latToMercY(dest.lat, z) - latToMercY(origin.lat, z)) * 256.0;
-            if (dx <= padX && dy <= padY) {
-                bestZ = z;
-                break;
-            }
-        }
-        tileZoom = bestZ;
-        centerMercX = (lngToMercX(origin.lng, tileZoom) + lngToMercX(dest.lng, tileZoom)) * 0.5;
-        centerMercY = (latToMercY(origin.lat, tileZoom) + latToMercY(dest.lat, tileZoom)) * 0.5;
-    }
-
-    private void loadDarkMapTiles(String routeKey) {
-        int w = getWidth();
-        int h = getHeight();
-        if (w <= 0 || h <= 0 || origin == null || dest == null) return;
-        computeMapCamera(w, h);
-
-        int z = tileZoom;
-        int maxTile = (1 << z) - 1;
-        int minTx = (int) Math.floor(centerMercX - (w / 512.0)) - 1;
-        int maxTx = (int) Math.floor(centerMercX + (w / 512.0)) + 1;
-        int minTy = Math.max(0, (int) Math.floor(centerMercY - (h / 512.0)) - 1);
-        int maxTy = Math.min(maxTile, (int) Math.floor(centerMercY + (h / 512.0)) + 1);
-
-        for (int tx = minTx; tx <= maxTx; tx++) {
-            int wrappedX = ((tx % (1 << z)) + (1 << z)) % (1 << z);
-            for (int ty = minTy; ty <= maxTy; ty++) {
-                String tileKey = z + "/" + wrappedX + "/" + ty;
-                Bitmap cached = TILE_CACHE.get(tileKey);
-                if (cached != null) {
-                    activeTiles.put(tileKey, cached);
-                    continue;
-                }
-                final int fz = z, fx = wrappedX, fy = ty;
-                TILE_EXEC.execute(() -> {
-                    Bitmap bmp = fetchTile(fz, fx, fy);
-                    if (bmp != null) {
-                        TILE_CACHE.put(tileKey, bmp);
-                        MAIN.post(() -> {
-                            if (routeKey.equals(currentRouteKey)) {
-                                activeTiles.put(tileKey, bmp);
-                                invalidate();
-                            }
-                        });
-                    }
-                });
-            }
-        }
-    }
-
-    private static Bitmap fetchTile(int z, int x, int y) {
-        HttpURLConnection conn = null;
-        try {
-            String sub = ((x + y) % 2 == 0) ? "a" : "b";
-            URL url = new URL("https://" + sub + ".basemaps.cartocdn.com/dark_all/" + z + "/" + x + "/" + y + ".png");
-            conn = (HttpURLConnection) url.openConnection();
-            conn.setConnectTimeout(4500);
-            conn.setReadTimeout(4500);
-            conn.setRequestProperty("User-Agent", "Loadly-Android/2.3");
-            if (conn.getResponseCode() == 200) {
-                try (InputStream is = conn.getInputStream()) {
-                    return BitmapFactory.decodeStream(is);
-                }
-            }
-        } catch (Exception ignored) {
-        } finally {
-            if (conn != null) conn.disconnect();
-        }
-        return null;
     }
 
     @Override
@@ -340,69 +201,25 @@ public class RouteMapView extends View {
         // 1. Base obsidian surface
         canvas.drawRect(boundsRect, bgPaint);
 
-        // 2. Real dark map tiles (detail mode) or sleek cartographic grid
-        boolean drewTiles = false;
-        if (!compactMode && origin != null && dest != null) {
-            computeMapCamera(w, h);
-            int z = tileZoom;
-            int maxTile = (1 << z) - 1;
-            int minTx = (int) Math.floor(centerMercX - (w / 512.0)) - 1;
-            int maxTx = (int) Math.floor(centerMercX + (w / 512.0)) + 1;
-            int minTy = Math.max(0, (int) Math.floor(centerMercY - (h / 512.0)) - 1);
-            int maxTy = Math.min(maxTile, (int) Math.floor(centerMercY + (h / 512.0)) + 1);
-            for (int tx = minTx; tx <= maxTx; tx++) {
-                int wrappedX = ((tx % (1 << z)) + (1 << z)) % (1 << z);
-                for (int ty = minTy; ty <= maxTy; ty++) {
-                    Bitmap bmp = activeTiles.get(z + "/" + wrappedX + "/" + ty);
-                    if (bmp != null) {
-                        int left = (int) Math.round(w * 0.5 + (tx - centerMercX) * 256.0);
-                        int top = (int) Math.round(h * 0.5 + (ty - centerMercY) * 256.0);
-                        tileDestRect.set(left, top, left + 256, top + 256);
-                        canvas.drawBitmap(bmp, null, tileDestRect, tilePaint);
-                        drewTiles = true;
-                    }
-                }
-            }
+        // 2. Cartographic gridlines
+        float step = (compactMode ? 22f : 28f) * dp;
+        for (float x = step; x < w; x += step) {
+            canvas.drawLine(x, 0, x, h, gridPaint);
         }
-
-        if (!drewTiles) {
-            // Subtle dark cartographic gridlines (instant 0ms look, never blank)
-            float step = (compactMode ? 22f : 28f) * dp;
-            for (float x = step; x < w; x += step) {
-                canvas.drawLine(x, 0, x, h, gridPaint);
-            }
-            for (float y = step; y < h; y += step) {
-                canvas.drawLine(0, y, w, y, gridPaint);
-            }
-        } else {
-            // Subtle dark vignette so the glowing route pops over bright city labels
-            vignettePaint.setShader(new LinearGradient(0, 0, 0, h,
-                    0x440B0F16, 0x660B0F16, Shader.TileMode.CLAMP));
-            canvas.drawRect(boundsRect, vignettePaint);
+        for (float y = step; y < h; y += step) {
+            canvas.drawLine(0, y, w, y, gridPaint);
         }
 
         // 3. Project origin & destination points onto canvas
         float ox, oy, dx, dy;
-        if (!compactMode && origin != null && dest != null) {
-            ox = (float) (w * 0.5 + (lngToMercX(origin.lng, tileZoom) - centerMercX) * 256.0);
-            oy = (float) (h * 0.5 + (latToMercY(origin.lat, tileZoom) - centerMercY) * 256.0);
-            dx = (float) (w * 0.5 + (lngToMercX(dest.lng, tileZoom) - centerMercX) * 256.0);
-            dy = (float) (h * 0.5 + (latToMercY(dest.lat, tileZoom) - centerMercY) * 256.0);
-            // Clamp safely inside margins
-            float mX = 24f * dp;
-            float mY = 26f * dp;
-            ox = Math.max(mX, Math.min(w - mX, ox));
-            oy = Math.max(mY, Math.min(h - mY, oy));
-            dx = Math.max(mX, Math.min(w - mX, dx));
-            dy = Math.max(mY, Math.min(h - mY, dy));
-        } else if (origin != null && dest != null) {
-            // Compact mini-map: preserve true geographic bearing inside padded box
+        if (origin != null && dest != null) {
+            // Preserve the geographic bearing inside a box that leaves room for the pills
             double dLng = dest.lng - origin.lng;
             double dLat = -(dest.lat - origin.lat); // screen Y goes down
             double len = Math.hypot(dLng, dLat);
-            float padX = 18f * dp;
-            float padTop = 14f * dp;
-            float padBottom = 24f * dp; // space for distance pill
+            float padX = (compactMode ? 18f : 36f) * dp;
+            float padTop = (compactMode ? 14f : 48f) * dp;
+            float padBottom = (compactMode ? 24f : 48f) * dp;
             float cx = w * 0.5f;
             float cy = padTop + (h - padTop - padBottom) * 0.5f;
             float rx = (w - padX * 2f) * 0.45f;
@@ -512,11 +329,6 @@ public class RouteMapView extends View {
                 float pw = tw + 16f * dp;
                 float ph = 24f * dp;
                 drawPill(canvas, tapHintLabel, w - pw - 10f * dp, h - ph - 10f * dp, 10.5f * dp, 0xFFFB720A, dp);
-            }
-            // Subtle OSM/CARTO attribution when real tiles are displayed
-            if (drewTiles) {
-                subTextPaint.setTextSize(8.5f * dp);
-                canvas.drawText("© OSM · CARTO", 10f * dp, h - 8f * dp, subTextPaint);
             }
             // City micro-labels near pins (only if pins are far enough apart to avoid overlap)
             if (distPx > 65f * dp) {
