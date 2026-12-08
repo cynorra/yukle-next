@@ -1,8 +1,10 @@
 name: Blog Generator Cron Job
 
 on:
-  # Schedule disabled: unattended generic posts diluted the source-grounded guides and the site was rejected
-  # for low-value content. Manual runs only (workflow_dispatch).
+  # Daily again at the owner's request (2026-12-09). Guard against another "low value content" rejection: one article
+  # per run, 900+ words, the full quality gate, no canned fallback, max 2 guides a day (scripts/lib/daily-limit.js).
+  schedule:
+    - cron: '0 9 * * *'
   workflow_dispatch: # manual trigger also supported
 
 concurrency:

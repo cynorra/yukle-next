@@ -981,7 +981,8 @@ const BANK_REFILL_THRESHOLD = 8;
 // one of them alone, most from BEFORE this cap existed, but the incident
 // showed even a cap of 5 leaves real templated-content risk if it's ever
 // hit repeatedly in a short window. All 1790 were deleted the same day.
-const MAX_FALLBACK_USES_PER_ARTICLE = 2;
+// 0 = never publish a canned article: when generation fails, publishing nothing is better than a low-value post.
+const MAX_FALLBACK_USES_PER_ARTICLE = 0;
 
 async function pickFallbackArticle() {
   const counts = await Promise.all(fallbackArticles.map(async (article) => {
@@ -2046,6 +2047,7 @@ async function triggerRevalidation(postsWithUrls) {
 // not just a translate call), so keep this modest — raise gradually while
 // watching Actions logs for 429s / translate / Gemini quota failures before
 // going higher.
+const { remainingToday } = require('./lib/daily-limit');
 const ARTICLES_PER_RUN = Math.max(1, parseInt(process.env.ARTICLES_PER_RUN || '1', 10));
 
 // Cadence control: 70% chance to generate, 30% rest day.
@@ -2121,7 +2123,9 @@ if (require.main === module) {
     let published = 0;
     let skipped = 0;
     let failed = 0;
-    for (let i = 0; i < ARTICLES_PER_RUN; i++) {
+    const allowed = Math.min(ARTICLES_PER_RUN, await remainingToday(supabase));
+    if (!allowed) { console.log('Daily publishing limit reached. Nothing generated.'); process.exit(0); }
+    for (let i = 0; i < allowed; i++) {
       console.log(`\n=== Article ${i + 1}/${ARTICLES_PER_RUN} ===`);
       try {
         const result = await runBlogGenerator();
@@ -2134,7 +2138,7 @@ if (require.main === module) {
       if (i < ARTICLES_PER_RUN - 1) await sleep(15000);
     }
     console.log(`\nRun complete: ${published} published, ${skipped} skipped (fallback cap), ${failed} failed, out of ${ARTICLES_PER_RUN}.`);
-    process.exit(failed === ARTICLES_PER_RUN ? 1 : 0);
+    process.exit(failed === allowed ? 1 : 0);
   })().catch(e => {
     console.error('Fatal Blog Generator Error:', e);
     process.exit(1);

@@ -26,6 +26,7 @@ const dir = path.join(ROOT, 'content-rewrites');
   const next = pending[0];
   console.log('Next guide:', next.slug, '| still staged after this one:', pending.length - 1);
   if (dry) return console.log('dry run, nothing written');
+  if (!(await require('./lib/daily-limit').remainingToday(sb))) return console.log('Daily publishing limit reached; the guide waits for next week.');
   const now = new Date().toISOString();
   const { error: ue } = await sb.from('blog_posts').update({ published: true, created_at: now, updated_at: now }).eq('slug', next.slug).eq('language', 'en');
   if (ue) throw ue;
