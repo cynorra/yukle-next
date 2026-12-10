@@ -7,7 +7,6 @@ import Image from 'next/image';
 import { Search, Calendar, User, ArrowRight } from 'lucide-react';
 import BlogCard from '@/components/blog/BlogCard';
 import AdsterraBanner from '@/components/AdsterraBanner';
-import ExtraBanner from '@/components/ExtraBanner';
 import type { BlogPost } from '@/types/database';
 import { useTranslation } from '@/hooks/useTranslation';
 import { BLOG_TRANSLATIONS } from '@/utils/blogTranslations';
@@ -241,8 +240,6 @@ export function BlogListClient({ posts }: Props) {
 
       <AdsterraBanner unit="banner300x250" className="mt-12" />
       <AdsterraBanner unit="native" className="mt-8" />
-      <ExtraBanner className="mt-8" />
-      <ExtraBanner zone="secondary" className="mt-8" />
     </>
   );
 }

@@ -24,7 +24,6 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import AdBanner from '@/components/AdBanner';
 import AdsterraBanner from '@/components/AdsterraBanner';
-import ExtraBanner from '@/components/ExtraBanner';
 import { LtlDensityCalculator } from '@/components/tools/LtlDensityCalculator';
 import { TiedownCalculator } from '@/components/tools/TiedownCalculator';
 import { InsuranceRowSelector } from '@/components/tools/InsuranceRowSelector';
@@ -736,8 +735,6 @@ export function BlogDetailClient({ post, locale, slug, relatedPosts = [] }: { po
         {/* Adsterra - end of article */}
         <AdsterraBanner unit="banner300x250" className="mb-8" />
         <AdsterraBanner unit="native" className="mb-8" />
-        <ExtraBanner className="mb-8" />
-        <ExtraBanner zone="secondary" className="mb-16" />
 
         {/* Related Articles (internal linking / orphan-page prevention) */}
         {relatedPosts.length > 0 && (

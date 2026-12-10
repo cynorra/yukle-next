@@ -5,7 +5,6 @@ import type { ReactNode } from 'react';
 import { Calculator } from 'lucide-react';
 import { useT } from '@/hooks/useT';
 import AdsterraBanner from '@/components/AdsterraBanner';
-import ExtraBanner from '@/components/ExtraBanner';
 
 export interface ToolSection {
   title: string;
@@ -103,8 +102,6 @@ export function ToolShell({ title, intro, children, sections, faq, sources, rela
         </section>
 
         <AdsterraBanner unit="native" className="mb-8" />
-        <ExtraBanner className="mb-8" />
-        <ExtraBanner zone="secondary" className="mb-8" />
 
         <section className="mb-8">
           <h2 className={`text-lg font-bold ${t.heading} mb-3`}>More free tools</h2>

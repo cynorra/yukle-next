@@ -1,5 +1,5 @@
 // Site sections (the path segment after the locale, e.g. /en/<section>) where
-// the site-wide Adsterra tags and the second popunder must not load:
+// the site-wide Adsterra tags must not load:
 // the marketplace, the legal pages, contact and the account-deletion flow.
 export const AD_EXCLUDED_SECTIONS = [
   'marketplace',

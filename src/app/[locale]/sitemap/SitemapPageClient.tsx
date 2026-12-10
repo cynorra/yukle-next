@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { useT } from '@/hooks/useT';
 import { Map } from 'lucide-react';
 import AdsterraBanner from '@/components/AdsterraBanner';
-import ExtraBanner from '@/components/ExtraBanner';
 
 interface LinkItem { href: string; label: string }
 interface Group { title: string; links: LinkItem[] }
@@ -154,7 +153,6 @@ export function SitemapPageClient({ locale, posts = [] }: { locale: string; post
         )}
         <AdsterraBanner unit="banner300x250" className="mt-10" />
         <AdsterraBanner unit="native" className="mt-8" />
-        <ExtraBanner className="mt-8" />
       </div>
     </div>
   );
