@@ -10,24 +10,10 @@ import type { BlogPost } from '@/types/database';
 import { useTranslation } from '@/hooks/useTranslation';
 import { BLOG_TRANSLATIONS } from '@/utils/blogTranslations';
 import type { Locale } from '@/utils/translations';
-import { motion, Variants } from 'framer-motion';
 
 interface Props {
   posts: BlogPost[];
 }
-
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1 }
-  }
-};
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 300, damping: 24 } }
-};
 
 export function BlogListClient({ posts }: Props) {
   const searchParams = useSearchParams();
@@ -98,11 +84,7 @@ export function BlogListClient({ posts }: Props) {
     <>
       {/* Featured Hero Story (when on All and no search) */}
       {featuredPost && (
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-14"
-        >
+        <div className="mb-14">
           <Link
             href={`/${featuredPost.language || 'en'}/blog/${featuredPost.slug}`}
             className="group relative block rounded-3xl overflow-hidden bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark hover:border-accent/50 shadow-xl transition-all duration-300"
@@ -166,7 +148,7 @@ export function BlogListClient({ posts }: Props) {
               </div>
             </div>
           </Link>
-        </motion.div>
+        </div>
       )}
 
       {/* Search & Topic Tabs Bar */}
@@ -213,26 +195,17 @@ export function BlogListClient({ posts }: Props) {
 
       {/* Main Grid */}
       {remainingPosts.length > 0 ? (
-        <motion.div 
-          variants={containerVariants}
-          initial="hidden"
-          animate="show"
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-        >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {remainingPosts.map((post) => (
-            <motion.div key={post.id} variants={itemVariants}>
+            <div key={post.id}>
               <BlogCard post={post} />
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       ) : (
-        <motion.div 
-          initial={{ opacity: 0 }} 
-          animate={{ opacity: 1 }} 
-          className="text-center py-20 bg-surface-light dark:bg-surface-dark rounded-3xl border border-border-light dark:border-border-dark"
-        >
+        <div className="text-center py-20 bg-surface-light dark:bg-surface-dark rounded-3xl border border-border-light dark:border-border-dark">
           <p className="text-muted">{t.noArticles}</p>
-        </motion.div>
+        </div>
       )}
     </>
   );

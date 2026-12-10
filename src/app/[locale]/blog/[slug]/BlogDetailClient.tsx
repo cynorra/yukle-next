@@ -20,7 +20,6 @@ import {
   CheckCircle2,
   Bookmark,
   } from 'lucide-react';
-import { motion } from 'framer-motion';
 import Image from 'next/image';
 import AdBanner from '@/components/AdBanner';
 import { LtlDensityCalculator } from '@/components/tools/LtlDensityCalculator';
@@ -536,8 +535,8 @@ export function BlogDetailClient({ post, locale, slug, relatedPosts = [] }: { po
     <div className={t.pageFull}>
       {/* Progress Bar */}
       <div className="fixed top-20 left-0 z-50 w-full h-1 bg-accent/5">
-        <motion.div 
-          className="h-full bg-accent shadow-[0_0_10px_rgba(var(--accent-rgb),0.5)]" 
+        <div
+          className="h-full bg-accent shadow-[0_0_10px_rgba(var(--accent-rgb),0.5)] transition-[width] duration-75"
           style={{ width: `${scrollProgress}%` }}
         />
       </div>
@@ -624,12 +623,7 @@ export function BlogDetailClient({ post, locale, slug, relatedPosts = [] }: { po
         </header>
 
         {/* Cover Image */}
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="relative group mb-12"
-        >
+        <div className="relative group mb-12">
           <div className="absolute -inset-4 bg-accent/5 rounded-[40px] blur-2xl opacity-50 group-hover:opacity-100 transition-opacity duration-500" />
           <div className="relative rounded-[32px] overflow-hidden shadow-2xl border border-border-light dark:border-border-dark aspect-[1200/630]">
             <Image 
@@ -652,7 +646,7 @@ export function BlogDetailClient({ post, locale, slug, relatedPosts = [] }: { po
               </div>
             )}
           </div>
-        </motion.div>
+        </div>
 
         {/* No ad above the article: the guide starts right under the cover. One ad follows the content. */}
 
