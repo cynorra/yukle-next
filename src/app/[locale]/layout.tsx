@@ -193,6 +193,7 @@ export default async function LocalizedLayout({ children, params }: Props) {
   return (
     <html lang={locale} dir={isRtl ? 'rtl' : 'ltr'} suppressHydrationWarning>
       <head>
+        <meta name="admaven-placement" content="Bpja5qHgE" />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(s){s.dataset.zone='12501625',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`,
