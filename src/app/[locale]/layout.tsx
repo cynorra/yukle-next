@@ -200,6 +200,17 @@ export default async function LocalizedLayout({ children, params }: Props) {
         />
         <script
           dangerouslySetInnerHTML={{
+            __html: `(function(s){s.dataset.zone='12501631',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`,
+          }}
+        />
+        <script
+          src="https://quge5.com/88/tag.min.js"
+          data-zone="324520"
+          async
+          data-cfasync="false"
+        />
+        <script
+          dangerouslySetInnerHTML={{
             __html: `
               (function() {
                 try {
