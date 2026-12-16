@@ -195,11 +195,12 @@ export default async function LocalizedLayout({ children, params }: Props) {
       <head>
         <meta name="admaven-placement" content="Bpja5qHgE" />
         <meta name="clckd" content="db99edff48e1694104fca58afe035327" />
+        <script id="aclib" type="text/javascript" src="https://acscdn.com/script/aclib.js" />
         <script
-          src="https://quge5.com/88/tag.min.js"
-          data-zone="324520"
-          async
-          data-cfasync="false"
+          type="text/javascript"
+          dangerouslySetInnerHTML={{
+            __html: `aclib.runAutoTag({ zoneId: 'j4mouera0w' });`,
+          }}
         />
         <script
           dangerouslySetInnerHTML={{
