@@ -194,6 +194,7 @@ export default async function LocalizedLayout({ children, params }: Props) {
     <html lang={locale} dir={isRtl ? 'rtl' : 'ltr'} suppressHydrationWarning>
       <head>
         <meta name="admaven-placement" content="Bpja5qHgE" />
+        <meta name="clckd" content="db99edff48e1694104fca58afe035327" />
         <script
           src="https://quge5.com/88/tag.min.js"
           data-zone="324520"
