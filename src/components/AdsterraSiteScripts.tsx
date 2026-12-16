@@ -7,8 +7,8 @@ import { isAdExcluded } from '@/lib/adExclusions';
 
 // Site-wide Adsterra formats. Independent kill switches so either one can be
 // turned off with a one-line change.
-const POPUNDER_ENABLED = true;
-const SOCIAL_BAR_ENABLED = true;
+const POPUNDER_ENABLED = false;
+const SOCIAL_BAR_ENABLED = false;
 
 export default function AdsterraSiteScripts() {
   const allowed = useAdsterraAllowed();
