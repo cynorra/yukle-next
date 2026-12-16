@@ -203,6 +203,12 @@ export default async function LocalizedLayout({ children, params }: Props) {
           }}
         />
         <script
+          type="text/javascript"
+          dangerouslySetInnerHTML={{
+            __html: `aclib.runPop({ zoneId: '12564766' });`,
+          }}
+        />
+        <script
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
