@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { Calculator } from 'lucide-react';
 import { useT } from '@/hooks/useT';
 import AdsterraBanner from '@/components/AdsterraBanner';
+import AdcashBanner from '@/components/AdcashBanner';
 
 export interface ToolSection {
   title: string;
@@ -61,6 +62,7 @@ export function ToolShell({ title, intro, children, sections, faq, sources, rela
         <div className={`p-5 sm:p-6 rounded-2xl ${t.card} mb-8`}>{children}</div>
 
         <AdsterraBanner unit="banner300x250" className="mb-8" />
+        <AdcashBanner zoneId="12564782" className="mb-8" />
 
         {sections.map((s) => (
           <section key={s.title} className="mb-8">
