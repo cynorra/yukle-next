@@ -7,12 +7,15 @@ interface AdcashBannerProps {
   className?: string;
 }
 
+const ADCASH_ENABLED = false;
+
 export default function AdcashBanner({ zoneId, className = '' }: AdcashBannerProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const reactId = useId().replace(/:/g, '');
   const containerId = `adcash-banner-${zoneId}-${reactId}`;
 
   useEffect(() => {
+    if (!ADCASH_ENABLED) return;
     const el = hostRef.current;
     if (!el) return;
 
@@ -47,6 +50,8 @@ export default function AdcashBanner({ zoneId, className = '' }: AdcashBannerPro
       clearTimeout(timer);
     };
   }, [zoneId, containerId]);
+
+  if (!ADCASH_ENABLED) return null;
 
   return (
     <div className={`flex justify-center ${className}`}>

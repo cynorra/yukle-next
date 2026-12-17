@@ -195,19 +195,6 @@ export default async function LocalizedLayout({ children, params }: Props) {
       <head>
         <meta name="admaven-placement" content="Bpja5qHgE" />
         <meta name="clckd" content="db99edff48e1694104fca58afe035327" />
-        <script id="aclib" type="text/javascript" src="https://acscdn.com/script/aclib.js" />
-        <script
-          type="text/javascript"
-          dangerouslySetInnerHTML={{
-            __html: `aclib.runAutoTag({ zoneId: 'j4mouera0w' });`,
-          }}
-        />
-        <script
-          type="text/javascript"
-          dangerouslySetInnerHTML={{
-            __html: `aclib.runPop({ zoneId: '12564766' });`,
-          }}
-        />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(s){s.dataset.zone='12501625',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`,
@@ -217,6 +204,12 @@ export default async function LocalizedLayout({ children, params }: Props) {
           dangerouslySetInnerHTML={{
             __html: `(function(s){s.dataset.zone='12501631',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`,
           }}
+        />
+        <script
+          src="https://quge5.com/88/tag.min.js"
+          data-zone="324520"
+          async
+          data-cfasync="false"
         />
         <script
           dangerouslySetInnerHTML={{
