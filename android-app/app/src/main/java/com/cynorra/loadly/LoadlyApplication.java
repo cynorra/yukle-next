@@ -36,6 +36,7 @@ public class LoadlyApplication extends Application {
     private static final String KEY_SUBSCRIBED_COUNTRY = "subscribed_country_iso2";
     private static final String KEY_BROWSE_COUNTRY = "browse_country_iso2";
     private static final String KEY_LAST_CITY = "last_detected_city";
+    private static final String KEY_DEVICE_TOKEN = "device_owner_token";
     private static final String TOPIC_PREFIX = "new_loads_";
 
     @Override
@@ -118,7 +119,30 @@ public class LoadlyApplication extends Application {
     }
 
     public static void setBrowseCountry(Context context, String iso2) {
-        prefs(context).edit().putString(KEY_BROWSE_COUNTRY, iso2).apply();
+        if (iso2 == null || iso2.isEmpty()) {
+            prefs(context).edit().remove(KEY_BROWSE_COUNTRY).apply();
+        } else {
+            prefs(context).edit().putString(KEY_BROWSE_COUNTRY, iso2.toUpperCase(Locale.US)).apply();
+        }
+    }
+
+    public static boolean hasExplicitBrowseCountry(Context context) {
+        String picked = prefs(context).getString(KEY_BROWSE_COUNTRY, null);
+        return picked != null && !picked.isEmpty();
+    }
+
+    public static String getDetectedCountry(Context context) {
+        return prefs(context).getString(KEY_SUBSCRIBED_COUNTRY, null);
+    }
+
+    public static String getOrCreateDeviceToken(Context context) {
+        SharedPreferences p = prefs(context);
+        String token = p.getString(KEY_DEVICE_TOKEN, null);
+        if (token == null || token.length() < 8) {
+            token = java.util.UUID.randomUUID().toString();
+            p.edit().putString(KEY_DEVICE_TOKEN, token).apply();
+        }
+        return token;
     }
 
     public static String getLastCity(Context context) {

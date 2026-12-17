@@ -26,6 +26,13 @@ public final class FreightMetrics {
 
     private FreightMetrics() {}
 
+    /** Listings carry either the ISO code or the full country name. */
+    public static boolean isUnitedStates(String country) {
+        if (country == null) return false;
+        String c = country.trim().toLowerCase(Locale.US);
+        return c.equals("us") || c.equals("usa") || c.startsWith("united states");
+    }
+
     public static boolean isImperial(String country) {
         if (country == null) return false;
         String c = country.trim().toLowerCase(Locale.US);
@@ -59,7 +66,7 @@ public final class FreightMetrics {
 
     public static String formatPrice(Context ctx, Load load) {
         if (load == null || load.price == null || load.price <= 0) {
-            return ctx.getString(R.string.ask_for_price);
+            return ctx.getString(R.string.negotiable);
         }
         String symbol = currencySymbol(load.originCountry);
         return symbol + String.format(Locale.getDefault(), "%,.0f", load.price);

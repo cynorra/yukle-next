@@ -162,10 +162,15 @@ function mapOriginLocation(rawText) {
     return { city: 'Warsaw', state: null, country: 'Poland' };
   }
 
-  // Fallback split
+  // Check if the prefix is actually a non-Turkish country name before defaulting to Turkey
   const parts = rawText.split('/');
-  const city = (parts[0] || 'Unknown').trim();
-  return { city, state: null, country: 'Turkey' };
+  const firstPart = (parts[0] || 'Unknown').trim();
+  const secondPart = parts[1] ? parts[1].trim() : '';
+  const mappedCountry = trToEnCountries[firstPart.toUpperCase()];
+  if (mappedCountry && mappedCountry !== 'Turkey') {
+    return { city: secondPart || firstPart, state: null, country: mappedCountry };
+  }
+  return { city: firstPart, state: null, country: 'Turkey' };
 }
 
 // Randomize destination cities for variety in imported routes
@@ -433,6 +438,23 @@ const loadTypeMapping = {
 function mapLoadType(typeStr) {
   const clean = (typeStr || '').trim().toUpperCase();
   return loadTypeMapping[clean] || 'general';
+}
+
+function mapTruckType(typeStr) {
+  const clean = (typeStr || '').trim().toUpperCase();
+  if (clean.includes('FRİGO') || clean.includes('FRIGO') || clean.includes('SOĞUK') || clean.includes('SOGUK') || clean.includes('GIDA')) {
+    return 'frigo';
+  }
+  if (clean.includes('DEMİR') || clean.includes('DEMIR') || clean.includes('YAPI') || clean.includes('İNŞAAT') || clean.includes('INSAAT') || clean.includes('PROJE') || clean.includes('AĞIR') || clean.includes('AGIR') || clean.includes('AÇIK') || clean.includes('ACIK')) {
+    return 'flatbed';
+  }
+  if (clean.includes('KONTEYNER') || clean.includes('CONTAINER')) {
+    return 'container';
+  }
+  if (clean.includes('PARSİYEL') || clean.includes('PARSIYEL') || clean.includes('MOBİLYA') || clean.includes('MOBILYA') || clean.includes('TEKSTİL') || clean.includes('TEKSTIL')) {
+    return 'kamyon';
+  }
+  return 'tir';
 }
 
 const realLogisticsContacts = [
@@ -729,6 +751,7 @@ async function runScraper(options = { runAll: false }) {
     const origin = parseLocation(item.originRaw);
     const dest = parseLocation(item.destRaw);
     const loadType = mapLoadType(item.typeRaw);
+    const requiredTruckType = mapTruckType(item.typeRaw);
     const pickupDate = parseTurkishDate(item.dateRaw);
 
     const title = `${origin.city} (${origin.country}) ➜ ${dest.city} (${dest.country}) Uluslararası Sefer`;
@@ -758,7 +781,7 @@ Detaylar için yukarıdaki iletişim bilgilerinden doğrudan firmayla bağlantı
         destination_country: dest.country,
         price: null,
         load_type: loadType,
-        required_truck_type: 'tir',
+        required_truck_type: requiredTruckType,
         weight_ton: 24,
         description: description,
         status: 'active',

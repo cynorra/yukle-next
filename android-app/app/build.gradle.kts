@@ -24,8 +24,8 @@ android {
         applicationId = "app.yukbul.android"
         minSdk = 24
         targetSdk = 36
-        versionCode = 20
-        versionName = "2.3"
+        versionCode = 24
+        versionName = "4.0"
     }
 
     signingConfigs {

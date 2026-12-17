@@ -238,11 +238,6 @@ public final class ContactHelper {
             actions.add(() -> copyToClipboard(context, primaryToCopy));
         }
 
-        if (loadId != null && !loadId.isEmpty()) {
-            labels.add(context.getString(R.string.contact_action_web));
-            actions.add(() -> openUrl(context, "https://loadlyapp.com/en/marketplace/" + loadId));
-        }
-
         // KVKK m. 11 & Google Play UGC Compliance: 1-tap Data Removal / Report Listing
         labels.add(context.getString(R.string.kvkk_report_remove_action));
         actions.add(() -> requestKvkkTakedown(context, title, loadId, primaryToCopy));

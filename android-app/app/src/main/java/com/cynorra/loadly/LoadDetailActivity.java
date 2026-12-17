@@ -41,6 +41,7 @@ public class LoadDetailActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_load_detail);
+        Ui.applySystemInsets(findViewById(R.id.root));
 
         ImageButton backButton = findViewById(R.id.backButton);
         backButton.setOnClickListener(v -> finish());
@@ -104,7 +105,7 @@ public class LoadDetailActivity extends AppCompatActivity {
         if (currentLoad == null) return;
         String text = getString(R.string.share_load_text,
                 currentLoad.originCity, currentLoad.destinationCity,
-                "https://loadlyapp.com/en/marketplace/" + currentLoad.id);
+                "https://play.google.com/store/apps/details?id=com.cynorra.loadly");
         Intent sendIntent = new Intent(Intent.ACTION_SEND);
         sendIntent.setType("text/plain");
         sendIntent.putExtra(Intent.EXTRA_TEXT, text);
@@ -187,12 +188,7 @@ public class LoadDetailActivity extends AppCompatActivity {
         ((TextView) findViewById(R.id.routeText)).setText(getString(R.string.route_format, load.originCity, load.destinationCity));
 
         TextView priceText = findViewById(R.id.priceText);
-        if (load.price != null) {
-            String currency = "TR".equalsIgnoreCase(load.originCountry) || "Türkiye".equalsIgnoreCase(load.originCountry) || "Turkey".equalsIgnoreCase(load.originCountry) ? "₺" : "$";
-            priceText.setText(getString(R.string.price_format, currency, String.format(Locale.getDefault(), "%,.0f", load.price)));
-        } else {
-            priceText.setText(R.string.negotiable);
-        }
+        priceText.setText(FreightMetrics.formatPrice(this, load));
 
         ((TextView) findViewById(R.id.titleText)).setText(load.title);
 
@@ -243,19 +239,28 @@ public class LoadDetailActivity extends AppCompatActivity {
             bmBtn.setVisibility(View.VISIBLE);
             boolean saved = LoadPreferences.isBookmarked(this, load.id);
             bmBtn.setText(saved ? "★" : "☆");
-            bmBtn.setTextColor(getColor(saved ? R.color.primary_accent : R.color.white));
+            bmBtn.setTextColor(getColor(saved ? R.color.accent : R.color.ink));
             bmBtn.setOnClickListener(v -> {
                 boolean now = LoadPreferences.toggleBookmark(this, load);
                 bmBtn.setText(now ? "★" : "☆");
-                bmBtn.setTextColor(getColor(now ? R.color.primary_accent : R.color.white));
+                bmBtn.setTextColor(getColor(now ? R.color.accent : R.color.ink));
                 UiMotion.popStar(bmBtn);
             });
         }
 
         boolean imperial = FreightMetrics.isImperial(load.originCountry);
 
+        android.widget.EditText milesIn = findViewById(R.id.calcMilesInput);
         RouteMapView detailMap = findViewById(R.id.detailRouteMap);
         if (detailMap != null) {
+            detailMap.setOnRouteResolved(() -> {
+                int estimate = detailMap.estimatedDistance();
+                String typed = milesIn.getText().toString().trim();
+                if (estimate > 0 && (typed.isEmpty() || typed.equals(milesIn.getTag()))) {
+                    milesIn.setTag(String.valueOf(estimate));
+                    milesIn.setText(String.valueOf(estimate));
+                }
+            });
             detailMap.setCompactMode(false);
             detailMap.setTapHintLabel(getString(R.string.route_map_open_maps));
             detailMap.setRoute(load.originCity, load.originCountry,
@@ -272,6 +277,9 @@ public class LoadDetailActivity extends AppCompatActivity {
 
         View fmcsaBtn = findViewById(R.id.fmcsaCheckButton);
         if (fmcsaBtn != null) {
+            boolean usLane = FreightMetrics.isUnitedStates(load.originCountry)
+                    || FreightMetrics.isUnitedStates(load.destinationCountry);
+            fmcsaBtn.setVisibility(usLane ? View.VISIBLE : View.GONE);
             UiMotion.attachSpringPress(fmcsaBtn);
             FreightMetrics.BrokerId bid = FreightMetrics.extractBrokerId(load);
             fmcsaBtn.setOnClickListener(v -> {
@@ -309,7 +317,6 @@ public class LoadDetailActivity extends AppCompatActivity {
             calcHeader.setText(imperial ? R.string.pro_calc_title : R.string.pro_calc_title_metric);
         }
         android.widget.EditText payIn = findViewById(R.id.calcPayInput);
-        android.widget.EditText milesIn = findViewById(R.id.calcMilesInput);
         android.widget.EditText dhIn = findViewById(R.id.calcDeadheadInput);
         android.widget.EditText mpgIn = findViewById(R.id.calcMpgInput);
         android.widget.EditText fuelIn = findViewById(R.id.calcFuelInput);
@@ -319,18 +326,7 @@ public class LoadDetailActivity extends AppCompatActivity {
         if (payIn != null && load.price != null && load.price > 0) {
             payIn.setText(String.format(Locale.US, "%.0f", load.price));
         }
-        if (milesIn != null) {
-            milesIn.setHint(imperial ? R.string.pro_calc_miles_hint : R.string.pro_calc_km_hint);
-            GeoCoordResolver.resolveAsync(this, load.originCity, load.originCountry,
-                    load.destinationCity, load.destinationCountry, (o, d) -> {
-                        if (milesIn.getText().toString().trim().isEmpty()) {
-                            int estDist = GeoCoordResolver.estimateRoadDistance(o, d, imperial);
-                            if (estDist > 0) {
-                                milesIn.setText(String.valueOf(estDist));
-                            }
-                        }
-                    });
-        }
+        milesIn.setHint(imperial ? R.string.pro_calc_miles_hint : R.string.pro_calc_km_hint);
         if (mpgIn != null && !imperial) {
             mpgIn.setHint(R.string.pro_calc_kml_hint);
             mpgIn.setText("3.5");
@@ -356,7 +352,7 @@ public class LoadDetailActivity extends AppCompatActivity {
                             String.format(Locale.getDefault(), "%,.0f", r.netProfit),
                             String.format(Locale.getDefault(), "%.2f", r.netPerUnit));
                     resText.setText(out);
-                    resText.setTextColor(r.netProfit >= 0 ? 0xFF34D399 : 0xFFF87171);
+                    resText.setTextColor(getColor(r.netProfit >= 0 ? R.color.success : R.color.danger));
                     UiMotion.revealSmooth(resText);
                 } catch (Exception e) {
                     android.widget.Toast.makeText(this, R.string.pro_calc_missing_input, android.widget.Toast.LENGTH_SHORT).show();

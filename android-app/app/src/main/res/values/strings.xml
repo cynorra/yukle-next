@@ -77,7 +77,6 @@
     <string name="moving_date_detail">Date: %1$s</string>
     <string name="moving_serves_detail">Serves: %1$s</string>
     <string name="moving_place_format" translatable="false">%1$s, %2$s</string>
-    <string name="ask_for_price">Ask for price</string>
     <string name="marketplace_tagline">Find freight loads and movers, anywhere.</string>
     <string name="moving_nav_badge">Home Moving</string>
     <string name="moving_banner_title">Home &amp; Office Moving</string>
@@ -155,4 +154,63 @@
     <string name="pro_calc_result">Gross: %1$s%2$s/%3$s • Fuel: %1$s%4$s\nNet Profit: %1$s%5$s (%1$s%6$s/%3$s net)</string>
     <string name="route_map_open_maps">Open Maps ↗</string>
     <string name="route_map_cd">Route map preview</string>
+    <string name="nav_loads">Loads</string>
+    <string name="nav_moving">Moving</string>
+    <string name="nav_post">Post</string>
+    <string name="nav_more">Menu</string>
+    <string name="freight_title">Freight loads</string>
+    <string name="saved_chip">★ Saved</string>
+    <string name="saved_chip_count">★ Saved (%1$d)</string>
+    <string name="scope_all_countries">All countries</string>
+    <string name="post_title">Post a request</string>
+    <string name="post_subtitle">Movers and carriers contact you directly by phone.</string>
+    <string name="post_moving_cta">I need a move: post a request</string>
+    <string name="post_freight_title">Shipping commercial freight?</string>
+    <string name="post_freight_sub">Post it on loadlyapp.com (sign-in required)</string>
+    <string name="post_size_label">Home size</string>
+    <string name="post_phone_label">Your phone number</string>
+    <string name="post_invalid_phone">Enter a valid phone number.</string>
+    <string name="more_saved">Saved loads</string>
+    <string name="more_notifications">New listing notifications</string>
+    <string name="more_country">Country: %1$s</string>
+    <string name="more_list_company">List my moving company</string>
+    <string name="more_support">Contact support</string>
+    <string name="more_version">Loadly %1$s</string>
+    <string name="list_company_subject">List my moving company on Loadly</string>
+    <string-array name="move_sizes">
+        <item>Studio</item>
+        <item>1 bedroom</item>
+        <item>2 bedrooms</item>
+        <item>3 bedrooms</item>
+        <item>4+ bedrooms</item>
+        <item>Office</item>
+    </string-array>
+
+    <!-- v4.0 Location, Searchable Country Picker & Native Load Posting -->
+    <string name="location_use_mine">📍 Use my current location</string>
+    <string name="location_detected_toast">Location set to %1$s</string>
+    <string name="location_permission_fallback">Location permission denied. Pick a country manually.</string>
+    <string name="location_unavailable">Could not detect location right now. Pick a country manually.</string>
+    <string name="country_search_hint">Search country...</string>
+    <string name="country_empty_fallback_toast">No active loads in %1$s right now — showing worldwide loads.</string>
+    <string name="swap_route">Swap origin and destination</string>
+    <string name="dir_both">↔ From &amp; To</string>
+    <string name="dir_origin">↗ Departing</string>
+    <string name="dir_dest">↘ Arriving</string>
+    <string name="post_subtitle_v4">Publish freight loads, empty trucks, or moving requests directly in the app.</string>
+    <string name="post_mode_freight">Freight Load</string>
+    <string name="post_mode_empty_truck">Empty Truck</string>
+    <string name="post_mode_moving">Home Moving</string>
+    <string name="post_truck_type_label">Vehicle type</string>
+    <string name="post_company_hint">Company / Name (optional)</string>
+    <string name="post_note_hint">Cargo / route details (optional)</string>
+    <string name="post_submit_freight">Publish freight load</string>
+    <string name="post_submit_empty_truck">Publish empty truck</string>
+    <string name="post_my_listings">My Listings</string>
+    <string name="post_my_listings_loading">Loading your listings...</string>
+    <string name="post_my_listings_empty">You haven\'t published any active freight listings from this device yet.</string>
+    <string name="post_my_listings_tap_close">Tap a listing to close it</string>
+    <string name="post_close_confirm_title">Close this listing?</string>
+    <string name="post_close_confirm_btn">Close listing</string>
+    <string name="post_closed_toast">Listing closed and removed from feed.</string>
 </resources>

@@ -330,38 +330,43 @@ public final class GeoCoordResolver {
         COUNTRIES.put(key, new LatLng(lat, lng));
     }
 
+    /** A table entry farther than this from the listing's country is a namesake elsewhere. */
+    private static final double NAMESAKE_KM = 4500.0;
+
     /** Instant synchronous lookup (never blocks UI thread). */
     public static LatLng lookupFast(String city, String country) {
+        LatLng hit = lookupCity(city, country);
+        return hit != null ? hit : COUNTRIES.get(normalize(country));
+    }
+
+    /** True when the city itself is located, not just its country. */
+    public static boolean isCityKnown(String city, String country) {
+        return lookupCity(city, country) != null;
+    }
+
+    private static LatLng lookupCity(String city, String country) {
         String key = normalize(city);
-        if (!key.isEmpty()) {
-            LatLng hit = RUNTIME_CACHE.get(key);
-            if (hit != null) return hit;
-            hit = CITIES.get(key);
-            if (hit != null) return hit;
+        if (key.isEmpty()) return null;
+        LatLng cached = RUNTIME_CACHE.get(cacheKey(city, country));
+        if (cached != null) return cached;
+        LatLng hit = CITIES.get(key);
+        if (hit == null) {
             // Strip state/district suffix: "Dallas, TX" or "Istanbul / Tuzla" or "Charlotte NC"
             String primary = key.split("[,/\\-(]")[0].trim();
-            if (!primary.isEmpty()) {
-                hit = CITIES.get(primary);
-                if (hit != null) return hit;
-                // Handle "Dallas TX" (2-letter state code at end)
-                String[] parts = primary.split("\\s+");
-                if (parts.length >= 2 && parts[parts.length - 1].length() == 2) {
-                    StringBuilder sb = new StringBuilder();
-                    for (int i = 0; i < parts.length - 1; i++) {
-                        if (i > 0) sb.append(' ');
-                        sb.append(parts[i]);
-                    }
-                    hit = CITIES.get(sb.toString());
-                    if (hit != null) return hit;
-                }
+            hit = CITIES.get(primary);
+            // Handle "Dallas TX" (2-letter state code at end)
+            if (hit == null && primary.matches(".*\\s\\S{2}$")) {
+                hit = CITIES.get(primary.substring(0, primary.length() - 2).trim());
             }
         }
-        String cKey = normalize(country);
-        if (!cKey.isEmpty()) {
-            LatLng coHit = COUNTRIES.get(cKey);
-            if (coHit != null) return coHit;
-        }
-        return null;
+        if (hit == null) return null;
+        // "Athens, United States" must not resolve to the Greek capital.
+        LatLng center = COUNTRIES.get(normalize(country));
+        return center == null || estimateRoadKm(center, hit) <= NAMESAKE_KM * 1.18 ? hit : null;
+    }
+
+    private static String cacheKey(String city, String country) {
+        return normalize(city) + "|" + normalize(country);
     }
 
     /** Async resolution: returns immediately if known, else queries Android Geocoder off-thread. */
@@ -369,8 +374,8 @@ public final class GeoCoordResolver {
                                     String destCity, String destCountry, Callback cb) {
         LatLng fastOrig = lookupFast(origCity, origCountry);
         LatLng fastDest = lookupFast(destCity, destCountry);
-        boolean origExact = isExactCityKnown(origCity);
-        boolean destExact = isExactCityKnown(destCity);
+        boolean origExact = isCityKnown(origCity, origCountry);
+        boolean destExact = isCityKnown(destCity, destCountry);
 
         if (origExact && destExact) {
             cb.onResolved(fastOrig, fastDest);
@@ -390,14 +395,6 @@ public final class GeoCoordResolver {
         });
     }
 
-    private static boolean isExactCityKnown(String city) {
-        String key = normalize(city);
-        if (key.isEmpty()) return false;
-        if (RUNTIME_CACHE.containsKey(key) || CITIES.containsKey(key)) return true;
-        String primary = key.split("[,/\\-(]")[0].trim();
-        return CITIES.containsKey(primary);
-    }
-
     @SuppressWarnings("deprecation")
     private static LatLng geocodeOne(Context ctx, String city, String country, LatLng fallback) {
         String key = normalize(city);
@@ -410,7 +407,7 @@ public final class GeoCoordResolver {
             if (list != null && !list.isEmpty()) {
                 Address a = list.get(0);
                 LatLng found = new LatLng(a.getLatitude(), a.getLongitude());
-                RUNTIME_CACHE.put(key, found);
+                RUNTIME_CACHE.put(cacheKey(city, country), found);
                 return found;
             }
         } catch (Exception ignored) {
