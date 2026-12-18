@@ -37,6 +37,10 @@ public class LoadlyApplication extends Application {
     private static final String KEY_BROWSE_COUNTRY = "browse_country_iso2";
     private static final String KEY_LAST_CITY = "last_detected_city";
     private static final String KEY_DEVICE_TOKEN = "device_owner_token";
+    private static final String KEY_THEME_MODE = "theme_mode"; // system | dark | light
+    private static final String KEY_DRIVER_TRUCK = "driver_truck_type";
+    private static final String KEY_DRIVER_CITY = "driver_home_city";
+    private static final String KEY_DRIVER_MAX_WEIGHT = "driver_max_weight";
     private static final String TOPIC_PREFIX = "new_loads_";
 
     @Override
@@ -143,6 +147,36 @@ public class LoadlyApplication extends Application {
             p.edit().putString(KEY_DEVICE_TOKEN, token).apply();
         }
         return token;
+    }
+
+    public static String getThemeMode(Context context) {
+        return prefs(context).getString(KEY_THEME_MODE, "system");
+    }
+
+    public static void setThemeMode(Context context, String mode) {
+        prefs(context).edit().putString(KEY_THEME_MODE, mode != null ? mode : "system").apply();
+    }
+
+    public static String getDriverTruckType(Context context) {
+        return prefs(context).getString(KEY_DRIVER_TRUCK, null);
+    }
+
+    public static String getDriverHomeCity(Context context) {
+        return prefs(context).getString(KEY_DRIVER_CITY, null);
+    }
+
+    public static double getDriverMaxWeight(Context context) {
+        return Double.longBitsToDouble(prefs(context).getLong(KEY_DRIVER_MAX_WEIGHT, Double.doubleToRawLongBits(0.0)));
+    }
+
+    public static void saveDriverProfile(Context context, String truckType, String homeCity, double maxWeight) {
+        SharedPreferences.Editor ed = prefs(context).edit();
+        if (truckType == null || truckType.trim().isEmpty()) ed.remove(KEY_DRIVER_TRUCK);
+        else ed.putString(KEY_DRIVER_TRUCK, truckType.trim());
+        if (homeCity == null || homeCity.trim().isEmpty()) ed.remove(KEY_DRIVER_CITY);
+        else ed.putString(KEY_DRIVER_CITY, homeCity.trim());
+        ed.putLong(KEY_DRIVER_MAX_WEIGHT, Double.doubleToRawLongBits(Math.max(0.0, maxWeight)));
+        ed.apply();
     }
 
     public static String getLastCity(Context context) {

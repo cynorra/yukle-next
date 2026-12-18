@@ -29,7 +29,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 // Shared GDPR/UK consent gate for every AdMob banner in the app (MarketplaceActivity,
 // LoadDetailActivity, MovingActivity).
 // Uses Universal Anchored Adaptive Banner sizing and silent-fail UI behavior.
-final class AdsHelper {
+public final class AdsHelper {
 
     private static final long RETRY_DELAY_MS = 25_000L;
     private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
@@ -47,7 +47,7 @@ final class AdsHelper {
         void onLoaded(NativeAd nativeAd);
     }
 
-    static boolean isPrivacyOptionsRequired(Activity activity) {
+    public static boolean isPrivacyOptionsRequired(Activity activity) {
         if (activity == null) return false;
         try {
             ConsentInformation info = UserMessagingPlatform.getConsentInformation(activity);
@@ -58,7 +58,7 @@ final class AdsHelper {
         }
     }
 
-    static void showPrivacyOptionsForm(Activity activity, Runnable onDone) {
+    public static void showPrivacyOptionsForm(Activity activity, Runnable onDone) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
         UserMessagingPlatform.showPrivacyOptionsForm(activity, formError -> {
             if (onDone != null) onDone.run();
@@ -86,6 +86,60 @@ final class AdsHelper {
                         .build())
                 .build();
         loader.loadAd(new AdRequest.Builder().build());
+    }
+
+    /**
+     * Creates a live Anchored Adaptive Banner AdView for Jetpack Compose AndroidView,
+     * runs UMP consent -> MobileAds.initialize -> loadAd, and returns the exact AdView instance
+     * so lifecycle calls (resume/pause/destroy) always target the active banner.
+     */
+    public static AdView createAdaptiveBanner(Activity activity, String adUnitId) {
+        final AdView adView = new AdView(activity);
+        adView.setAdUnitId(adUnitId);
+        adView.setAdSize(computeAdaptiveSize(activity));
+        adView.setVisibility(View.GONE);
+
+        adView.setAdListener(new AdListener() {
+            @Override
+            public void onAdLoaded() {
+                super.onAdLoaded();
+                adView.setVisibility(View.VISIBLE);
+            }
+
+            @Override
+            public void onAdFailedToLoad(@NonNull LoadAdError error) {
+                super.onAdFailedToLoad(error);
+                adView.setVisibility(View.GONE);
+                MAIN_HANDLER.postDelayed(() -> {
+                    if (!activity.isFinishing() && !activity.isDestroyed()) {
+                        adView.loadAd(new AdRequest.Builder().build());
+                    }
+                }, RETRY_DELAY_MS);
+            }
+        });
+
+        ConsentInformation consentInformation = UserMessagingPlatform.getConsentInformation(activity);
+        ConsentRequestParameters params = new ConsentRequestParameters.Builder().build();
+        AtomicBoolean bannerLoaded = new AtomicBoolean(false);
+
+        Runnable triggerLoad = () -> {
+            if (activity.isFinishing() || activity.isDestroyed()) return;
+            if (bannerLoaded.compareAndSet(false, true)) {
+                loadBanner(activity, adView, null);
+            }
+        };
+
+        consentInformation.requestConsentInfoUpdate(activity, params, () -> {
+            if (activity.isFinishing() || activity.isDestroyed()) return;
+            UserMessagingPlatform.loadAndShowConsentFormIfRequired(activity, formError -> triggerLoad.run());
+        }, formError -> triggerLoad.run());
+
+        if (consentInformation.canRequestAds()) {
+            triggerLoad.run();
+        } else {
+            MAIN_HANDLER.postDelayed(triggerLoad, 3500L);
+        }
+        return adView;
     }
 
     static void requestConsentThenLoadBanner(Activity activity, AdView placeholder, OnAdsReady onAdsReady) {

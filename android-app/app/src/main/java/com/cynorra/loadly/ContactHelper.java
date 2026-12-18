@@ -310,6 +310,15 @@ public final class ContactHelper {
         }
     }
 
+    public static void openWhatsAppForRaw(Context context, String rawPhone, String countryHint, String routeTitle) {
+        String digits = normalizeForWhatsApp(rawPhone, countryHint);
+        if (digits.length() >= 7) {
+            openWhatsApp(context, digits, routeTitle);
+        } else {
+            copyToClipboard(context, rawPhone != null ? rawPhone : "");
+        }
+    }
+
     public static void sendSms(Context context, String cleanPhone, String routeTitle) {
         try {
             Intent intent = new Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:" + cleanPhone));

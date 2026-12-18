@@ -217,4 +217,17 @@
     <string name="more_terms">Kullanım Koşulları</string>
     <string name="more_ad_privacy">Reklam gizlilik tercihleri</string>
     <string name="more_notifications_os_blocked">Bildirimler için Android ayarlarından Loadly iznini açın.</string>
+
+    <!-- v5.0 Jetpack Compose: Araç Profili, Tema ve Araçlar -->
+    <string name="driver_profile_title">Benim Aracım</string>
+    <string name="driver_profile_subtitle">Araç tipini ve şehrini kaydet, tek tıkla uygun yükleri gör</string>
+    <string name="driver_profile_chip">Aracım</string>
+    <string name="driver_home_city_hint">Bulunduğun şehir</string>
+    <string name="driver_profile_save">Profili Kaydet</string>
+    <string name="more_calculator">Kâr &amp; Mazot Hesaplayıcı</string>
+    <string name="more_theme">Tema: %1$s</string>
+    <string name="more_theme_pick_title">Tema seçin</string>
+    <string name="more_theme_system">Sistem teması</string>
+    <string name="more_theme_dark">Koyu (Gece)</string>
+    <string name="more_theme_light">Açık</string>
 </resources>

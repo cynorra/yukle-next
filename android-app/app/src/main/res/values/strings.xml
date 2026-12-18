@@ -221,4 +221,17 @@
     <string name="more_terms">Terms of Service</string>
     <string name="more_ad_privacy">Ad privacy preferences</string>
     <string name="more_notifications_os_blocked">Enable notifications for Loadly in Android Settings.</string>
+
+    <!-- v5.0 Jetpack Compose: Driver Truck Profile, Theme & Tools -->
+    <string name="driver_profile_title">My Truck Profile</string>
+    <string name="driver_profile_subtitle">Set your vehicle &amp; home city to match loads in 1 tap</string>
+    <string name="driver_profile_chip">My Truck</string>
+    <string name="driver_home_city_hint">Home city</string>
+    <string name="driver_profile_save">Save Profile</string>
+    <string name="more_calculator">Profit &amp; Fuel Calculator</string>
+    <string name="more_theme">Theme: %1$s</string>
+    <string name="more_theme_pick_title">Choose theme</string>
+    <string name="more_theme_system">System default</string>
+    <string name="more_theme_dark">Dark</string>
+    <string name="more_theme_light">Light</string>
 </resources>
