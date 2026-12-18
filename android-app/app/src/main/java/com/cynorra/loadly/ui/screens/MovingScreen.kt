@@ -21,6 +21,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.cynorra.loadly.*
+import com.cynorra.loadly.R
 import com.cynorra.loadly.model.Mover
 import com.cynorra.loadly.model.MovingRequest
 import com.cynorra.loadly.network.SupabaseClient

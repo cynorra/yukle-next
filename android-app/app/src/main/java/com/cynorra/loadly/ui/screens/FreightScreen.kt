@@ -31,6 +31,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.cynorra.loadly.*
+import com.cynorra.loadly.R
 import com.cynorra.loadly.model.Load
 import com.cynorra.loadly.network.SupabaseClient
 import com.cynorra.loadly.ui.components.ContactActionBottomSheet
