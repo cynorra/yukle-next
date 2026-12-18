@@ -40,6 +40,9 @@ public class FcmService extends FirebaseMessagingService {
     @Override
     public void onMessageReceived(@NonNull RemoteMessage message) {
         super.onMessageReceived(message);
+        if (!LoadlyApplication.isPushEnabled(this)) {
+            return;
+        }
 
         String title = null;
         String body = null;

@@ -209,4 +209,12 @@
     <string name="post_close_confirm_title">İlan kapatılsın mı?</string>
     <string name="post_close_confirm_btn">İlanı Kapat</string>
     <string name="post_closed_toast">İlan kapatıldı ve listeden kaldırıldı.</string>
+
+    <!-- v4.1 Dil seçici, politika uyumluluğu ve bildirim ayarları -->
+    <string name="more_language">Dil: %1$s</string>
+    <string name="more_language_system">Sistem dili</string>
+    <string name="more_language_pick_title">Dil seçin</string>
+    <string name="more_terms">Kullanım Koşulları</string>
+    <string name="more_ad_privacy">Reklam gizlilik tercihleri</string>
+    <string name="more_notifications_os_blocked">Bildirimler için Android ayarlarından Loadly iznini açın.</string>
 </resources>

@@ -47,6 +47,24 @@ final class AdsHelper {
         void onLoaded(NativeAd nativeAd);
     }
 
+    static boolean isPrivacyOptionsRequired(Activity activity) {
+        if (activity == null) return false;
+        try {
+            ConsentInformation info = UserMessagingPlatform.getConsentInformation(activity);
+            return info.getPrivacyOptionsRequirementStatus()
+                    == ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED;
+        } catch (Exception ignored) {
+            return false;
+        }
+    }
+
+    static void showPrivacyOptionsForm(Activity activity, Runnable onDone) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
+        UserMessagingPlatform.showPrivacyOptionsForm(activity, formError -> {
+            if (onDone != null) onDone.run();
+        });
+    }
+
     static void loadNativeFeedAd(Activity activity, OnNativeAdLoaded callback) {
         if (activity == null || callback == null || activity.isFinishing() || activity.isDestroyed()) return;
         AdLoader loader = new AdLoader.Builder(activity, NATIVE_AD_UNIT_ID)

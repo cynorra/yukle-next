@@ -105,7 +105,7 @@ public class LoadDetailActivity extends AppCompatActivity {
         if (currentLoad == null) return;
         String text = getString(R.string.share_load_text,
                 currentLoad.originCity, currentLoad.destinationCity,
-                "https://play.google.com/store/apps/details?id=com.cynorra.loadly");
+                "https://play.google.com/store/apps/details?id=app.yukbul.android");
         Intent sendIntent = new Intent(Intent.ACTION_SEND);
         sendIntent.setType("text/plain");
         sendIntent.putExtra(Intent.EXTRA_TEXT, text);

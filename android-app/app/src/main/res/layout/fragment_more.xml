@@ -12,6 +12,7 @@
 
         <TextView style="@style/ScreenTitle" android:text="@string/nav_more" />
 
+        <!-- Preferences -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -31,8 +32,10 @@
                 android:textSize="15sp" />
 
             <TextView android:id="@+id/rowCountry" style="@style/MenuRow" />
+            <TextView android:id="@+id/rowLanguage" style="@style/MenuRow" />
         </LinearLayout>
 
+        <!-- Support, Legal & Policy Compliance -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -43,7 +46,13 @@
             <TextView android:id="@+id/rowListCompany" style="@style/MenuRow" android:text="@string/more_list_company" />
             <TextView android:id="@+id/rowSupport" style="@style/MenuRow" android:text="@string/more_support" />
             <TextView android:id="@+id/rowRemove" style="@style/MenuRow" android:text="@string/kvkk_report_remove_action" />
+            <TextView
+                android:id="@+id/rowAdPrivacy"
+                style="@style/MenuRow"
+                android:text="@string/more_ad_privacy"
+                android:visibility="gone" />
             <TextView android:id="@+id/rowPrivacy" style="@style/MenuRow" android:text="@string/moving_kvkk_link_label" />
+            <TextView android:id="@+id/rowTerms" style="@style/MenuRow" android:text="@string/more_terms" />
         </LinearLayout>
 
         <TextView

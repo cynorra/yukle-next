@@ -285,6 +285,10 @@ public final class ContactHelper {
         openUrl(context, url);
     }
 
+    public static void openTermsOfService(Context context) {
+        openUrl(context, "https://loadlyapp.com/en/terms");
+    }
+
     public static void dialPhone(Context context, String rawPhone, String displayPhone) {
         String clean = sanitizePhoneForDial(rawPhone);
         if (clean.isEmpty()) return;
