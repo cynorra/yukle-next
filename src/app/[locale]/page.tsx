@@ -8,6 +8,7 @@ import type { BlogPost } from '@/types/database';
 import { PostImage } from './_home/PostImage';
 import AdsterraBanner from '@/components/AdsterraBanner';
 import AdcashBanner from '@/components/AdcashBanner';
+import AadsBanner from '@/components/AadsBanner';
 
 import { CONTACT_EMAIL } from '@/lib/editorial';
 
@@ -459,6 +460,7 @@ export default async function HomePage({ params }: PageProps) {
 
       <AdsterraBanner unit="banner300x250" className="px-4 pb-12" />
       <AdcashBanner zoneId="12564782" className="px-4 pb-12" />
+      <AadsBanner unitId="2466233" className="px-4 pb-12" />
 
       {/* Core Regulatory & Operations Hub (Direct Internal Link Mesh) */}
       <section className="border-t border-border-light bg-surface-light/40 px-4 py-20 dark:border-border-dark dark:bg-surface-dark/40">
