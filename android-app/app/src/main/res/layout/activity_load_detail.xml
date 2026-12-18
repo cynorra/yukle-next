@@ -123,15 +123,59 @@
                 android:textStyle="bold"
                 tools:text="₺12.500" />
 
-            <!-- Minimalist Dark Route Map Preview (Origin → Destination) -->
-            <com.cynorra.loadly.RouteMapView
-                android:id="@+id/detailRouteMap"
+            <!-- Clean Route Distance & Google Maps Bar -->
+            <LinearLayout
+                android:id="@+id/routeSummaryCard"
                 android:layout_width="match_parent"
-                android:layout_height="168dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
+                android:background="@drawable/bg_moving_banner"
                 android:clickable="true"
-                android:contentDescription="@string/route_map_cd"
-                android:focusable="true" />
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="12dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/routeCountriesText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@color/ink"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        tools:text="Turkey → Germany" />
+
+                    <TextView
+                        android:id="@+id/routeDistanceText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textColor="@color/ink_muted"
+                        android:textSize="12sp"
+                        android:visibility="gone"
+                        tools:text="~2,180 km • ~27h" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_chip_truck"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="6dp"
+                    android:text="@string/route_map_open_maps"
+                    android:textColor="@color/accent"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
             <!-- Dedicated Direct Contact & Action Hub Card -->
             <LinearLayout

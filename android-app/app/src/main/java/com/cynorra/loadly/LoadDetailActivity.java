@@ -251,23 +251,38 @@ public class LoadDetailActivity extends AppCompatActivity {
         boolean imperial = FreightMetrics.isImperial(load.originCountry);
 
         android.widget.EditText milesIn = findViewById(R.id.calcMilesInput);
-        RouteMapView detailMap = findViewById(R.id.detailRouteMap);
-        if (detailMap != null) {
-            detailMap.setOnRouteResolved(() -> {
-                int estimate = detailMap.estimatedDistance();
-                String typed = milesIn.getText().toString().trim();
-                if (estimate > 0 && (typed.isEmpty() || typed.equals(milesIn.getTag()))) {
-                    milesIn.setTag(String.valueOf(estimate));
-                    milesIn.setText(String.valueOf(estimate));
-                }
-            });
-            detailMap.setCompactMode(false);
-            detailMap.setTapHintLabel(getString(R.string.route_map_open_maps));
-            detailMap.setRoute(load.originCity, load.originCountry,
-                    load.destinationCity, load.destinationCountry, imperial);
-            UiMotion.attachSpringPress(detailMap);
-            detailMap.setOnClickListener(v -> openGoogleMapsRoute(load));
+        View routeCard = findViewById(R.id.routeSummaryCard);
+        TextView routeCountries = findViewById(R.id.routeCountriesText);
+        TextView routeDist = findViewById(R.id.routeDistanceText);
+        if (routeCountries != null) {
+            String oc = load.originCountry != null ? load.originCountry : "";
+            String dc = load.destinationCountry != null ? load.destinationCountry : "";
+            routeCountries.setText(getString(R.string.route_format, oc, dc));
         }
+        if (routeCard != null) {
+            UiMotion.attachSpringPress(routeCard);
+            routeCard.setOnClickListener(v -> openGoogleMapsRoute(load));
+        }
+        GeoCoordResolver.resolveAsync(this, load.originCity, load.originCountry,
+                load.destinationCity, load.destinationCountry, (o, d) -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    boolean known = GeoCoordResolver.isCityKnown(load.originCity, load.originCountry)
+                            && GeoCoordResolver.isCityKnown(load.destinationCity, load.destinationCountry);
+                    if (!known) return;
+                    String distEta = GeoCoordResolver.formatDistanceAndEta(o, d, imperial);
+                    if (routeDist != null && !distEta.isEmpty()) {
+                        routeDist.setText(distEta);
+                        routeDist.setVisibility(View.VISIBLE);
+                    }
+                    int estimate = GeoCoordResolver.estimateRoadDistance(o, d, imperial);
+                    if (milesIn != null && estimate > 0) {
+                        String typed = milesIn.getText().toString().trim();
+                        if (typed.isEmpty() || typed.equals(milesIn.getTag())) {
+                            milesIn.setTag(String.valueOf(estimate));
+                            milesIn.setText(String.valueOf(estimate));
+                        }
+                    }
+                });
 
         View routeBtn = findViewById(R.id.routeMapButton);
         if (routeBtn != null) {
