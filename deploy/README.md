@@ -113,3 +113,5 @@ After the initial setup, ship changes with:
 ```
 ssh <vm> 'bash /opt/loadly/app/deploy/deploy.sh'
 ```
+
+Manuel deploy adımları: [MANUEL-DEPLOY.md](MANUEL-DEPLOY.md)
