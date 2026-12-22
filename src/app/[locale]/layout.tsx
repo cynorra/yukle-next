@@ -263,11 +263,10 @@ export default async function LocalizedLayout({ children, params }: Props) {
         <AdsterraSiteScripts />
         <FundingChoices />
         <GoogleAnalytics />
-        {/* Monetag Vignette Banner, zone 12544597. Loaded 60s late so it does not
-            open on top of the Multitag's own vignette (12501635). */}
+        {/* Monetag Vignette Banner, zone 12544597 */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `setTimeout(function(){(function(s){s.dataset.zone='12544597',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))}, 60000)`,
+            __html: `(function(s){s.dataset.zone='12544597',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`,
           }}
         />
 
