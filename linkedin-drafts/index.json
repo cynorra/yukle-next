@@ -165,6 +165,13 @@
       "cluster": "FTL Brokerage & Truckload Market",
       "file": "2026-12-18-article-spot-vs-contract-freight-rates-when-to-lock-in-capacity-en.md",
       "createdAt": "2026-12-18T11:59:41.563Z"
+    },
+    {
+      "kind": "article",
+      "ref": "terminal-detention-pay-logistics-dispute-en",
+      "cluster": "Port Congestion, Demurrage & Detention Costs",
+      "file": "2026-12-28-article-terminal-detention-pay-logistics-dispute-en.md",
+      "createdAt": "2026-12-28T15:36:46.280Z"
     }
   ]
 }
