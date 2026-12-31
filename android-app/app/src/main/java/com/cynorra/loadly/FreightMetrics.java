@@ -46,10 +46,33 @@ public final class FreightMetrics {
         return c.equals("tr") || c.contains("turkey") || c.contains("türkiye") || c.contains("turkiye");
     }
 
+    private static class CurrencyCodes {
+        static final java.util.Map<String,String> BY_NAME = new java.util.HashMap<>();
+        static {
+            for (String iso : Locale.getISOCountries()) {
+                BY_NAME.put(iso.toLowerCase(Locale.ROOT),iso);
+                BY_NAME.put(Countries.englishName(iso).toLowerCase(Locale.ROOT),iso);
+                BY_NAME.put(new Locale("",iso).getDisplayCountry(Locale.ENGLISH).toLowerCase(Locale.ROOT),iso);
+            }
+            BY_NAME.put("uk","GB");
+        }
+    }
+
     public static String currencySymbol(String originCountry) {
+        if (originCountry == null || originCountry.trim().isEmpty()) return "";
         if (isTurkey(originCountry)) return "₺";
-        if (isImperial(originCountry)) return "$";
-        return "$";
+        if (isUnitedStates(originCountry)) return "$";
+        String iso = CurrencyCodes.BY_NAME.get(originCountry.trim().toLowerCase(Locale.ROOT));
+        if (iso == null) return "";
+        try {
+            java.util.Currency currency = java.util.Currency.getInstance(new Locale("",iso));
+            if (currency == null) return "";
+            switch (currency.getCurrencyCode()) {
+                case "EUR": return "€";
+                case "GBP": return "£";
+                default: return currency.getCurrencyCode()+" ";
+            }
+        } catch (IllegalArgumentException e) { return ""; }
     }
 
     public static String formatWeight(Context ctx, Load load) {

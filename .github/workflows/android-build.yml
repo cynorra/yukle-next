@@ -62,7 +62,7 @@ jobs:
           EOF
 
       - name: Build signed release AAB + APK
-        run: ./gradlew :app:bundleRelease :app:assembleRelease --stacktrace
+        run: ./gradlew :app:testDebugUnitTest :app:bundleRelease :app:assembleRelease --stacktrace
 
       - name: Verify signing certificate
         if: hashFiles('android-app/keystore/keystore.properties') != ''

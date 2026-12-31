@@ -77,9 +77,9 @@ fun LoadDetailScreen(
                 isSaved = LoadPreferences.isBookmarked(context, result.id)
                 val imperial = FreightMetrics.isImperial(result.originCountry)
                 calcEff = fuelPrefs.getString("eff-$imperial",if (imperial) "6.5" else "3.5").orEmpty()
-                calcFuel = fuelPrefs.getString("fuel-"+result.originCountry,if (imperial) "3.85" else "45").orEmpty()
+                calcFuel = fuelPrefs.getString("fuel-"+result.originCountry,"").orEmpty()
                 if (result.price != null && result.price > 0) {
-                    calcPay = String.format(Locale.US, "%.0f", result.price)
+                    calcPay = result.price.toString()
                 }
                 GeoCoordResolver.resolveAsync(
                     context,
@@ -622,7 +622,7 @@ private fun ReturnLoads(item: Load, client: SupabaseClient) {
                             context.startActivity(android.content.Intent(context,LoadDetailActivity::class.java)
                                 .putExtra(LoadDetailActivity.EXTRA_LOAD_ID,row.id))
                         }) {
-                            Text(listOfNotNull(row.title,row.requiredTruckType,row.price?.toString()).joinToString(" · "))
+                            Text(listOfNotNull(row.title,row.requiredTruckType,row.price?.let {FreightMetrics.currencySymbol(row.originCountry)+it.toString()}).joinToString(" · "))
                         }
                     }
                 }
