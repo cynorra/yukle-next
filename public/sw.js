@@ -1,6 +1,11 @@
-self.options = {
-    "domain": "5gvci.com",
-    "zoneId": 12501636
-}
-self.lary = ""
-importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')
+// Keep the registration used by NotificationBell without third-party scripts.
+self.addEventListener('install', event => event.waitUntil(self.skipWaiting()))
+self.addEventListener('push', event => {
+  if (!event.data) return
+  let message
+  try { message = event.data.json() } catch { return }
+  if (typeof message?.title !== 'string') return
+  event.waitUntil(self.registration.showNotification(message.title, {
+    body: typeof message.body === 'string' ? message.body : '',
+  }))
+})

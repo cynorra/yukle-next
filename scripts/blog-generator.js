@@ -1563,7 +1563,7 @@ MINIMUM ${minWords} words of substantive expert content. No filler. Every senten
 INTERNAL LINKING (mandatory — do not skip)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Loadly is an editorial publication; it does not currently offer a load board, rate comparison, carrier network or booking tool on the website. Never claim or imply that it does.
-- Include exactly 1 mandatory <a> link to the blog archive, using ONLY this href (relative, no locale prefix, no domain): <a href="/en/blog">
+- Include exactly 1 mandatory <a> link to the blog archive, using ONLY this href (relative, with the en locale, no domain): <a href="/en/blog">
 - Never use any other href for it — no third-party/external links, and never link to /register, /login or a marketplace
 - Anchor text must be natural and specific to the topic, never "click here" or "this link" (e.g. <a href="/en/blog">browse more guides on freight rate negotiation</a>)
 - Placement: in the CONCLUSION / NEXT STEPS section
@@ -1989,6 +1989,9 @@ async function runBlogGenerator() {
     });
   });
 
+  for (const post of postsToInsert) {
+    post.content = post.content.replace(/https?:\/\/www\.en\/blog(?=["'/?#])/gi, '/en/blog');
+  }
   // 5. Bulk insert
   console.log(`Publishing ${postsToInsert.length} multilingual posts to database...`);
   const { data: insertedPosts, error: insertError } = await supabase

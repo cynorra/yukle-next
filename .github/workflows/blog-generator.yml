@@ -55,7 +55,12 @@ jobs:
           SCRAPER_SHIPPER_ID: ${{ secrets.SCRAPER_SHIPPER_ID }}
           REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
           ARTICLES_PER_RUN: '1'
-        run: node scripts/blog-generator.js
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == "schedule" && "$(date -u +%F)" < "2027-01-15" ]]; then
+            echo "Scheduled generation paused for editorial review through January 14 UTC."
+            exit 0
+          fi
+          node scripts/blog-generator.js
 
       # After publishing, audit the WHOLE archive with the same gates. Blocking categories (first-person claims, hype,
       # YMYL topics, repeated fabricated figures, numeric titles...) turn this run red, so a regression is seen the day it
