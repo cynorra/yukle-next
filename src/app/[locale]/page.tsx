@@ -12,11 +12,12 @@ import AadsBanner from '@/components/AadsBanner';
 
 import { CONTACT_EMAIL } from '@/lib/editorial';
 
-export const revalidate = 86400;
+export const revalidate = 3600;
 
 const HOME_POST_COLUMNS =
   'id, title, slug, excerpt, cover_image, author_id, published, language, topic_cluster, created_at, updated_at, author:profiles(full_name)';
-const HOME_POST_LIMIT = 7;
+const HOME_POST_LIMIT = 50;
+const FEATURED_COUNT = 7;
 
 const TOPICS = [
   { label: 'Hours of service', href: '/blog/hours-of-service-limits-property-carrying-drivers-en' },
@@ -356,7 +357,11 @@ export default async function HomePage({ params }: PageProps) {
   const t = TRANSLATIONS[locale];
 
   const posts = await fetchLatestPosts(locale);
-  const [featured, ...rest] = posts;
+  const [featured, ...rest] = posts.slice(0, FEATURED_COUNT);
+  const linked = new Set(CORE_CLUSTERS.flatMap(cluster => cluster.guides.map(guide => guide.slug)));
+  const moreGuides = posts.slice(FEATURED_COUNT)
+    .filter(post => !linked.has(post.slug) && !TOPICS.some(topic => topic.href === `/blog/${post.slug}`))
+    .slice(0, 12);
 
   return (
     <div className="min-h-screen bg-background-light selection:bg-accent/30 dark:bg-background-dark">
@@ -516,6 +521,21 @@ export default async function HomePage({ params }: PageProps) {
           </div>
         </div>
       </section>
+
+      {moreGuides.length > 0 && (
+        <section aria-labelledby="more-guides" className="mx-auto max-w-6xl px-4 pb-12">
+          <h2 id="more-guides" className="font-display text-2xl font-bold">More freight guides</h2>
+          <ul className="mt-4 grid gap-x-8 md:grid-cols-2">
+            {moreGuides.map(post => (
+              <li key={post.slug} className="border-t border-border-light dark:border-border-dark">
+                <Link href={`/${locale}/blog/${post.slug}`} className="block py-3 font-semibold hover:text-accent">
+                  {post.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* Free Logistics Calculators */}
       <section className="px-4 py-20">
