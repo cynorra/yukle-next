@@ -81,6 +81,22 @@ public class SupabaseClient {
     private final ExecutorService executor = Executors.newCachedThreadPool();
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
 
+    // Match spelling used by the feed. Postgres ILIKE does not fold dotted capital I.
+    static String cityQuery(String input) {
+        String city = input.trim().replace('İ', 'I').toLowerCase(java.util.Locale.ROOT);
+        switch (city) {
+            case "balikesir": return "Balıkesir";
+            case "sanliurfa": return "Şanlıurfa";
+            case "eskisehir": return "Eskişehir";
+            case "canakkale": return "Çanakkale";
+            case "mugla": return "Muğla";
+            case "tekirdag": return "Tekirdağ";
+            case "diyarbakir": return "Diyarbakır";
+            case "corum": return "Çorum";
+            default: return city;
+        }
+    }
+
     public void fetchActiveLoads(int limit, Filter filter, ListCallback callback) {
         fetchActiveLoads(limit, 0, "newest", filter, callback);
     }
@@ -88,21 +104,21 @@ public class SupabaseClient {
     public void fetchActiveLoads(int limit, int offset, String sortBy, Filter filter, ListCallback callback) {
         executor.execute(() -> {
             try {
-                String orderParam = "created_at.desc";
+                String orderParam = "created_at.desc,id.desc";
                 if ("price_desc".equals(sortBy)) {
-                    orderParam = "price.desc.nullslast,created_at.desc";
+                    orderParam = "price.desc.nullslast,created_at.desc,id.desc";
                 } else if ("weight_asc".equals(sortBy)) {
-                    orderParam = "weight_ton.asc.nullslast,created_at.desc";
+                    orderParam = "weight_ton.asc.nullslast,created_at.desc,id.desc";
                 }
-                String select = URLEncoder.encode("id,title,description,origin_city,origin_country,destination_city,destination_country,weight_ton,price,required_truck_type,load_type,created_at," + SHIPPER_SELECT, "UTF-8");
+                String select = URLEncoder.encode("id,title,description,origin_city,origin_country,destination_city,destination_country,weight_ton,price,required_truck_type,load_type,created_at,tags," + SHIPPER_SELECT, "UTF-8");
                 StringBuilder url = new StringBuilder(SupabaseConfig.URL + "/rest/v1/loads?select=" + select
                         + "&status=eq.active&order=" + orderParam + "&limit=" + limit + "&offset=" + Math.max(0, offset));
                 if (filter != null) {
                     if (filter.originCity != null && !filter.originCity.trim().isEmpty()) {
-                        url.append("&origin_city=ilike.").append(URLEncoder.encode("*" + filter.originCity.trim() + "*", "UTF-8"));
+                        url.append("&origin_city=ilike.").append(URLEncoder.encode("*" + cityQuery(filter.originCity) + "*", "UTF-8"));
                     }
                     if (filter.destinationCity != null && !filter.destinationCity.trim().isEmpty()) {
-                        url.append("&destination_city=ilike.").append(URLEncoder.encode("*" + filter.destinationCity.trim() + "*", "UTF-8"));
+                        url.append("&destination_city=ilike.").append(URLEncoder.encode("*" + cityQuery(filter.destinationCity) + "*", "UTF-8"));
                     }
                     if (filter.truckType != null && !filter.truckType.isEmpty()) {
                         if ("dorser".equalsIgnoreCase(filter.truckType) || "flatbed".equalsIgnoreCase(filter.truckType)) {

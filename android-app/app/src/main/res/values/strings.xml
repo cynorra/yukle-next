@@ -234,4 +234,16 @@
     <string name="more_theme_system">System default</string>
     <string name="more_theme_dark">Dark</string>
     <string name="more_theme_light">Light</string>
+    <string name="watch_title">Route alert</string>
+    <string name="watch_info">Check new loads periodically using the selected origin country and truck filter. Saving replaces your previous alert.</string>
+    <string name="watch_remove">Remove alert</string>
+    <string name="watch_permission">Enable notifications in the app and system settings, then save again.</string>
+    <string name="watch_near">Nearby</string>
+    <string name="watch_map">City map</string>
+    <string name="watch_map_error">No map app found</string>
+    <string name="watch_fees">Other costs</string>
+    <string name="watch_save">Save fuel settings</string>
+    <string name="watch_saved">Fuel settings saved</string>
+    <string name="watch_return">Return loads</string>
+    <string name="watch_failed">Could not fetch return loads.</string>
 </resources>

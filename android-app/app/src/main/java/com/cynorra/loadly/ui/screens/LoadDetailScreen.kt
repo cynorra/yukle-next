@@ -29,6 +29,7 @@ import com.cynorra.loadly.*
 import com.cynorra.loadly.R
 import com.cynorra.loadly.model.Load
 import com.cynorra.loadly.network.SupabaseClient
+import com.cynorra.loadly.LoadDetailActivity
 import com.cynorra.loadly.ui.components.ContactActionBottomSheet
 import com.cynorra.loadly.ui.theme.AdMobBannerBar
 import java.text.SimpleDateFormat
@@ -57,8 +58,9 @@ fun LoadDetailScreen(
     var calcDeadhead by remember { mutableStateOf("") }
     var calcEff by remember { mutableStateOf("3.5") }
     var calcFuel by remember { mutableStateOf("45") }
-    var calcResult by remember { mutableStateOf<String?>(null) }
-    var calcPositive by remember { mutableStateOf(true) }
+    var calcFees by remember { mutableStateOf("") }
+    val fuelPrefs = remember {context.getSharedPreferences("fuel_profile",0)}
+
 
     fun fetch() {
         if (loadId.isNullOrBlank()) {
@@ -74,8 +76,8 @@ fun LoadDetailScreen(
                 load = result
                 isSaved = LoadPreferences.isBookmarked(context, result.id)
                 val imperial = FreightMetrics.isImperial(result.originCountry)
-                calcEff = if (imperial) "6.5" else "3.5"
-                calcFuel = if (imperial) "3.85" else "45"
+                calcEff = fuelPrefs.getString("eff-$imperial",if (imperial) "6.5" else "3.5").orEmpty()
+                calcFuel = fuelPrefs.getString("fuel-"+result.originCountry,if (imperial) "3.85" else "45").orEmpty()
                 if (result.price != null && result.price > 0) {
                     calcPay = String.format(Locale.US, "%.0f", result.price)
                 }
@@ -192,10 +194,7 @@ fun LoadDetailScreen(
                 val unit = if (imperial) "mi" else "km"
                 val truckLabels = remember { TruckTypes.loadLabels(context) }
                 val truckLabel = item.requiredTruckType?.let { truckLabels[it] ?: it }
-                val weightLabel = remember(item.id) {
-                    val w = FreightMetrics.formatWeight(context, item)
-                    if (w.isNotEmpty()) w else context.getString(R.string.weight_detail, item.weightTon.toInt().toString())
-                }
+                val weightLabel = FreightMetrics.formatWeight(context, item)
                 val dateLabel = remember(item.createdAt) { formatDetailDate(context, item.createdAt) }
                 val usLane = FreightMetrics.isUnitedStates(item.originCountry) || FreightMetrics.isUnitedStates(item.destinationCountry)
 
@@ -388,6 +387,10 @@ fun LoadDetailScreen(
                         }
                     }
 
+                    if (!item.originCity.isNullOrBlank() && !item.destinationCity.isNullOrBlank()) {
+                        ReturnLoads(item,client)
+                    }
+
                     // Interactive Profit & Rate/km-mi Calculator Card
                     Surface(
                         shape = RoundedCornerShape(20.dp),
@@ -408,7 +411,7 @@ fun LoadDetailScreen(
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 OutlinedTextField(
                                     value = calcPay,
-                                    onValueChange = { calcPay = it.filter { c -> c.isDigit() || c == '.' } },
+                                    onValueChange = { calcPay = it.replace(',', '.').filter { c -> c.isDigit() || c == '.' } },
                                     label = { Text("${stringResource(R.string.pro_calc_pay_hint)} ($sym)") },
                                     singleLine = true,
                                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
@@ -417,7 +420,7 @@ fun LoadDetailScreen(
                                 )
                                 OutlinedTextField(
                                     value = calcDist,
-                                    onValueChange = { calcDist = it.filter { c -> c.isDigit() || c == '.' } },
+                                    onValueChange = { calcDist = it.replace(',', '.').filter { c -> c.isDigit() || c == '.' } },
                                     label = { Text(stringResource(if (imperial) R.string.pro_calc_miles_hint else R.string.pro_calc_km_hint)) },
                                     singleLine = true,
                                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
@@ -428,7 +431,7 @@ fun LoadDetailScreen(
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 OutlinedTextField(
                                     value = calcDeadhead,
-                                    onValueChange = { calcDeadhead = it.filter { c -> c.isDigit() || c == '.' } },
+                                    onValueChange = { calcDeadhead = it.replace(',', '.').filter { c -> c.isDigit() || c == '.' } },
                                     label = { Text(stringResource(R.string.pro_calc_deadhead_hint)) },
                                     singleLine = true,
                                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
@@ -437,7 +440,7 @@ fun LoadDetailScreen(
                                 )
                                 OutlinedTextField(
                                     value = calcEff,
-                                    onValueChange = { calcEff = it.filter { c -> c.isDigit() || c == '.' } },
+                                    onValueChange = { calcEff = it.replace(',', '.').filter { c -> c.isDigit() || c == '.' } },
                                     label = { Text(if (imperial) "MPG" else "km/L") },
                                     singleLine = true,
                                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
@@ -446,7 +449,7 @@ fun LoadDetailScreen(
                                 )
                                 OutlinedTextField(
                                     value = calcFuel,
-                                    onValueChange = { calcFuel = it.filter { c -> c.isDigit() || c == '.' } },
+                                    onValueChange = { calcFuel = it.replace(',', '.').filter { c -> c.isDigit() || c == '.' } },
                                     label = { Text(stringResource(R.string.pro_calc_fuel_hint)) },
                                     singleLine = true,
                                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
@@ -454,33 +457,31 @@ fun LoadDetailScreen(
                                     modifier = Modifier.weight(1f),
                                 )
                             }
-                            Button(
-                                onClick = {
-                                    val p = calcPay.toDoubleOrNull()
-                                    val d = calcDist.toDoubleOrNull()
-                                    if (p == null || d == null || d <= 0) {
-                                        Toast.makeText(context, R.string.pro_calc_missing_input, Toast.LENGTH_SHORT).show()
-                                    } else {
-                                        val dh = calcDeadhead.toDoubleOrNull() ?: 0.0
-                                        val ef = calcEff.toDoubleOrNull() ?: if (imperial) 6.5 else 3.5
-                                        val fp = calcFuel.toDoubleOrNull() ?: if (imperial) 3.85 else 45.0
-                                        val r = FreightMetrics.calculateProfit(p, d, dh, ef, fp)
-                                        calcPositive = r.netProfit >= 0
-                                        calcResult = context.getString(
-                                            R.string.pro_calc_result,
-                                            sym,
-                                            String.format(Locale.getDefault(), "%.2f", r.grossPerUnit),
-                                            unit,
-                                            String.format(Locale.getDefault(), "%,.0f", r.fuelCost),
-                                            String.format(Locale.getDefault(), "%,.0f", r.netProfit),
-                                            String.format(Locale.getDefault(), "%.2f", r.netPerUnit),
-                                        )
-                                    }
-                                },
-                                shape = RoundedCornerShape(12.dp),
-                                modifier = Modifier.fillMaxWidth(),
-                            ) {
-                                Text(stringResource(R.string.pro_calc_run))
+                            OutlinedTextField(calcFees, {calcFees=it.replace(',', '.')},
+                                label={Text(stringResource(R.string.watch_fees)+" ("+sym+")")},singleLine=true,
+                                keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Decimal),modifier=Modifier.fillMaxWidth())
+                            val eff=calcEff.toDoubleOrNull() ?: 0.0
+                            val fuelPrice=calcFuel.toDoubleOrNull() ?: 0.0
+                            val pay=calcPay.toDoubleOrNull()
+                            val loaded=calcDist.toDoubleOrNull() ?: 0.0
+                            val emptyKm=calcDeadhead.ifBlank {"0"}.toDoubleOrNull()
+                            val fees=calcFees.ifBlank {"0"}.toDoubleOrNull()
+                            val validFuel=eff in 0.5..500.0 && fuelPrice in 0.001..1000000.0
+                            TextButton(enabled=validFuel,onClick={
+                                fuelPrefs.edit().putString("eff-$imperial",calcEff).putString("fuel-"+item.originCountry,calcFuel).apply()
+                                Toast.makeText(context,R.string.watch_saved,Toast.LENGTH_SHORT).show()
+                            }) {Text(stringResource(R.string.watch_save))}
+                            val result=if(validFuel && pay!=null && pay.isFinite() && loaded in 0.01..100000.0 &&
+                                emptyKm!=null && emptyKm in 0.0..100000.0 && fees!=null && fees in 0.0..1e12)
+                                FreightMetrics.calculateProfit(pay,loaded,emptyKm,eff,fuelPrice) else null
+                            val net=(result?.netProfit ?: 0.0)-(fees ?: 0.0)
+                            val calcPositive=net>=0
+                            val calcResult=result?.let {r ->
+                                context.getString(R.string.pro_calc_result,sym,
+                                    String.format(Locale.getDefault(),"%.2f",r.grossPerUnit),unit,
+                                    String.format(Locale.getDefault(),"%,.0f",r.fuelCost),
+                                    String.format(Locale.getDefault(),"%,.0f",net),
+                                    String.format(Locale.getDefault(),"%.2f",net/r.totalDistance))
                             }
                             if (calcResult != null) {
                                 Surface(
@@ -489,7 +490,7 @@ fun LoadDetailScreen(
                                     modifier = Modifier.fillMaxWidth(),
                                 ) {
                                     Text(
-                                        text = calcResult!!,
+                                        text = calcResult,
                                         style = MaterialTheme.typography.titleMedium,
                                         color = if (calcPositive) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.error,
                                         modifier = Modifier.padding(12.dp),
@@ -516,7 +517,7 @@ fun LoadDetailScreen(
                                 if (!truckLabel.isNullOrBlank()) {
                                     AssistChip(onClick = {}, label = { Text(truckLabel) })
                                 }
-                                AssistChip(onClick = {}, label = { Text(weightLabel) })
+                                if (weightLabel.isNotEmpty()) AssistChip(onClick = {}, label = { Text(weightLabel) })
                             }
                             if (!dateLabel.isNullOrBlank()) {
                                 Text(
@@ -581,4 +582,50 @@ private fun formatDetailDate(context: android.content.Context, isoDate: String?)
     } catch (_: Exception) {
         null
     }
+}
+
+
+@Composable
+private fun ReturnLoads(item: Load, client: SupabaseClient) {
+    val context = LocalContext.current
+    var showing by remember(item.id) { mutableStateOf(false) }
+    OutlinedButton(onClick = { showing = true },modifier = Modifier.fillMaxWidth()) {
+        Text(stringResource(R.string.watch_return)+" · "+item.destinationCity+" → "+item.originCity)
+    }
+    if (!showing) return
+    var rows by remember {mutableStateOf<List<Load>?>(null)}
+    var failed by remember {mutableStateOf(false)}
+    LaunchedEffect(item.id) {
+        val filter = SupabaseClient.Filter().apply {
+            originCity = item.destinationCity
+            destinationCity = item.originCity
+        }
+        client.fetchActiveLoads(50,filter,object:SupabaseClient.ListCallback {
+            override fun onSuccess(result:MutableList<Load>) {
+                rows = result.filter {it.id != item.id && it.loadType != "empty_truck" && !LoadPreferences.isTaken(context,it.id)}
+            }
+            override fun onError(message:String?) { failed = true }
+        })
+    }
+    AlertDialog(onDismissRequest = {showing=false},
+        title = {Text(item.destinationCity+" → "+item.originCity)},
+        text = {
+            when {
+                failed -> Text(stringResource(R.string.watch_failed))
+                rows == null -> CircularProgressIndicator()
+                rows.isNullOrEmpty() -> Text(stringResource(R.string.filter_empty_results))
+                else -> androidx.compose.foundation.lazy.LazyColumn(Modifier.heightIn(max=380.dp)) {
+                    items(rows.orEmpty().size) {index ->
+                        val row = rows.orEmpty()[index]
+                        TextButton(onClick={
+                            showing=false
+                            context.startActivity(android.content.Intent(context,LoadDetailActivity::class.java)
+                                .putExtra(LoadDetailActivity.EXTRA_LOAD_ID,row.id))
+                        }) {
+                            Text(listOfNotNull(row.title,row.requiredTruckType,row.price?.toString()).joinToString(" · "))
+                        }
+                    }
+                }
+            }
+        },confirmButton = {TextButton(onClick={showing=false}){Text(stringResource(android.R.string.ok))}})
 }

@@ -56,6 +56,17 @@ public class Load {
             shipperRating = shipper.optDouble("rating", 0);
         }
         Double price = o.isNull("price") ? null : o.optDouble("price");
+        double weight = o.optDouble("weight_ton", 0);
+        // Both scraper paths fill in 24 when the actual weight is unknown.
+        org.json.JSONArray tags = o.optJSONArray("tags");
+        if (weight == 24 && tags != null) {
+            for (int i = 0; i < tags.length(); i++) {
+                if ("scraped".equals(tags.optString(i))) {
+                    weight = 0;
+                    break;
+                }
+            }
+        }
         return new Load(
                 o.optString("id"),
                 o.optString("title"),
@@ -64,7 +75,7 @@ public class Load {
                 o.optString("origin_country"),
                 o.optString("destination_city"),
                 o.optString("destination_country"),
-                o.optDouble("weight_ton", 0),
+                weight,
                 price,
                 o.optString("required_truck_type", null),
                 o.optString("load_type", null),

@@ -230,4 +230,16 @@
     <string name="more_theme_system">Sistem teması</string>
     <string name="more_theme_dark">Koyu (Gece)</string>
     <string name="more_theme_light">Açık</string>
+    <string name="watch_title">Rota alarmı</string>
+    <string name="watch_info">Seçili çıkış ülkesi ve araç filtresiyle yeni yükler belirli aralıklarla kontrol edilir. Kaydettiğinde eski alarm değişir.</string>
+    <string name="watch_remove">Alarmı kaldır</string>
+    <string name="watch_permission">Uygulama ve telefon ayarlarından bildirimleri açıp yeniden kaydet.</string>
+    <string name="watch_near">Yakınımda</string>
+    <string name="watch_map">Şehir haritası</string>
+    <string name="watch_map_error">Harita uygulaması bulunamadı</string>
+    <string name="watch_fees">Diğer giderler</string>
+    <string name="watch_save">Yakıt ayarlarını kaydet</string>
+    <string name="watch_saved">Yakıt ayarları kaydedildi</string>
+    <string name="watch_return">Dönüş yükleri</string>
+    <string name="watch_failed">Dönüş yükleri alınamadı.</string>
 </resources>

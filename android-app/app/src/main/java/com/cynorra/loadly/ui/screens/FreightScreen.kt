@@ -6,6 +6,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -52,6 +53,10 @@ fun FreightScreen(
     onOpenDetail: (Load) -> Unit,
 ) {
     val context = LocalContext.current
+    var watchOpen by remember { mutableStateOf(false) }
+    var nearbyPending by remember { mutableStateOf(false) }
+    val watch = remember { RouteJob.settings(context) }
+    var watching by remember { mutableStateOf(watch.contains("since")) }
     val focusManager = LocalFocusManager.current
     val listState = rememberLazyListState()
 
@@ -88,14 +93,16 @@ fun FreightScreen(
     val driverMaxWeight = remember(profileTick) { LoadlyApplication.getDriverMaxWeight(context) }
 
     fun buildFilter(): SupabaseClient.Filter {
+        val direction = countryDirection
+        val selectedTruck = truckType
         return SupabaseClient.Filter().apply {
             if (!allCountries) {
                 originCountryCode = browseCountry
-                countryDirection = countryDirection
+                countryDirection = direction
             }
             originCity = originQuery.trim()
             destinationCity = destQuery.trim()
-            this.truckType = if (myTruckActive && driverTruck != null) driverTruck else truckType
+            this.truckType = if (myTruckActive && driverTruck != null) driverTruck else selectedTruck
             if (myTruckActive && driverMaxWeight > 0) {
                 maxWeightTon = driverMaxWeight
             }
@@ -111,7 +118,9 @@ fun FreightScreen(
         })
     }
 
+    val generation = remember { java.util.concurrent.atomic.AtomicLong() }
     fun loadFirstPage(showSpinner: Boolean = true) {
+        val request = generation.incrementAndGet()
         if (savedOnly) {
             isLoading = false
             isRefreshing = false
@@ -124,7 +133,7 @@ fun FreightScreen(
         if (showSpinner && loads.isEmpty()) isLoading = true
         errorMessage = null
         offset = 0
-        hasMore = true
+        hasMore = false
         isLoadingMore = false
 
         val filter = buildFilter()
@@ -132,6 +141,7 @@ fun FreightScreen(
 
         client.fetchActiveLoads(50, 0, sortBy, filter, object : SupabaseClient.ListCallback {
             override fun onSuccess(result: MutableList<Load>) {
+                if (generation.get() != request) return
                 if (result.isEmpty() && !allCountries && !searching) {
                     val cname = Countries.displayName(browseCountry)
                     Toast.makeText(context, context.getString(R.string.country_empty_fallback_toast, cname), Toast.LENGTH_SHORT).show()
@@ -159,6 +169,7 @@ fun FreightScreen(
             }
 
             override fun onError(message: String?) {
+                if (generation.get() != request) return
                 isLoading = false
                 isRefreshing = false
                 val cached = if (searching) emptyList() else LoadPreferences.getCachedLoads(context)
@@ -178,9 +189,11 @@ fun FreightScreen(
     fun loadMore() {
         if (isLoadingMore || !hasMore || savedOnly) return
         isLoadingMore = true
+        val request = generation.get()
         val nextOffset = offset + 50
         client.fetchActiveLoads(50, nextOffset, sortBy, buildFilter(), object : SupabaseClient.ListCallback {
             override fun onSuccess(result: MutableList<Load>) {
+                if (generation.get() != request) return
                 isLoadingMore = false
                 offset = nextOffset
                 hasMore = result.size >= 50
@@ -189,6 +202,7 @@ fun FreightScreen(
                 if (more.isNotEmpty()) loads = loads + more
             }
             override fun onError(message: String?) {
+                if (generation.get() != request) return
                 isLoadingMore = false
             }
         })
@@ -201,6 +215,10 @@ fun FreightScreen(
 
     LaunchedEffect(countryVersion) {
         if (countryVersion > 0) {
+            if (nearbyPending) {
+                LoadlyApplication.getLastCity(context)?.let { originQuery = it; destQuery = "" }
+                nearbyPending = false
+            }
             browseCountry = LoadlyApplication.getBrowseCountry(context)
             allCountries = false
             savedOnly = false
@@ -384,6 +402,50 @@ fun FreightScreen(
             }
         }
 
+        if (watchOpen) {
+            var from by remember { mutableStateOf(if(watching) watch.getString("origin","").orEmpty() else originQuery) }
+            var to by remember { mutableStateOf(if(watching) watch.getString("destination","").orEmpty() else destQuery) }
+            var minimum by remember { mutableStateOf(watch.getString("min","").orEmpty()) }
+            val selected = buildFilter().truckType
+            val permission = androidx.activity.compose.rememberLauncherForActivityResult(
+                androidx.activity.result.contract.ActivityResultContracts.RequestPermission()
+            ) { if (!it) Toast.makeText(context,R.string.watch_permission,Toast.LENGTH_LONG).show() }
+            AlertDialog(onDismissRequest = {watchOpen=false}, title = { Text(stringResource(R.string.watch_title)) },
+                text = {
+                    Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement=Arrangement.spacedBy(6.dp)) {
+                        OutlinedTextField(from,{from=it},singleLine=true,label={Text(stringResource(R.string.filter_origin_hint))})
+                        OutlinedTextField(to,{to=it},singleLine=true,label={Text(stringResource(R.string.filter_destination_hint))})
+                        OutlinedTextField(minimum,{minimum=it.replace(',','.')},singleLine=true,
+                            keyboardOptions=KeyboardOptions(keyboardType=androidx.compose.ui.text.input.KeyboardType.Decimal),
+                            label={Text(stringResource(R.string.pro_lane_alert_min_pay_hint))})
+                        Text(Countries.displayName(browseCountry)+" · "+(truckLabels[selected] ?: stringResource(R.string.filter_truck_type_all)))
+                        Text(stringResource(R.string.watch_info),style=MaterialTheme.typography.bodySmall)
+                        if(watching) {
+                            TextButton(onClick={
+                                RouteJob.schedule(context,false)
+                                watching=false;watchOpen=false
+                            }) {Text(stringResource(R.string.watch_remove))}
+                        }
+                    }
+                },
+                confirmButton={TextButton(enabled=(from.isNotBlank() || to.isNotBlank()) &&
+                    (minimum.isBlank() || minimum.matches(Regex("[0-9]{1,9}([.][0-9]{1,2})?"))),
+                    onClick={
+                        if(!LoadlyApplication.isPushEnabled(context)) {
+                            Toast.makeText(context,R.string.watch_permission,Toast.LENGTH_LONG).show()
+                        } else if(android.os.Build.VERSION.SDK_INT>=33 && context.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)!=android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                            permission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                        } else if(RouteJob.schedule(context,true)) {
+                            watch.edit().putString("origin",from.trim()).putString("destination",to.trim())
+                                .putString("country",browseCountry).putString("truck",selected)
+                                .putString("min",minimum).putLong("since",System.currentTimeMillis()).apply()
+                            watching=true;watchOpen=false
+                            Toast.makeText(context,R.string.pro_lane_alert_saved,Toast.LENGTH_SHORT).show()
+                        }
+                    }) {Text(stringResource(R.string.pro_lane_alert_save))}},
+                dismissButton={TextButton(onClick={watchOpen=false}){Text(stringResource(android.R.string.cancel))}})
+        }
+
         // Horizontal Material 3 Filter Chips
         Row(
             modifier = Modifier
@@ -392,6 +454,21 @@ fun FreightScreen(
                 .padding(horizontal = 16.dp, vertical = 10.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
+            FilterChip(selected=watching,onClick={watchOpen=true},label={Text(stringResource(R.string.watch_title))},
+                leadingIcon={Icon(Icons.Rounded.Notifications,null,Modifier.size(18.dp))})
+            AssistChip(onClick={
+                val town=LoadlyApplication.getLastCity(context)
+                if(town.isNullOrBlank()){nearbyPending=true;onRequestLocation()}
+                else {originQuery=town;destQuery="";savedOnly=false;loadFirstPage()}
+            },label={Text(LoadlyApplication.getLastCity(context)?.takeIf {it.isNotBlank()} ?: stringResource(R.string.watch_near))},
+              leadingIcon={Icon(Icons.Rounded.LocationOn,null,Modifier.size(18.dp))})
+            if(originQuery.isNotBlank()) {
+                AssistChip(onClick={
+                    val uri=android.net.Uri.parse("geo:0,0?q="+android.net.Uri.encode(originQuery+", "+Countries.displayName(browseCountry)))
+                    runCatching {context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW,uri))}
+                        .onFailure {Toast.makeText(context,R.string.watch_map_error,Toast.LENGTH_SHORT).show()}
+                },label={Text(stringResource(R.string.watch_map))})
+            }
             if (!allCountries) {
                 val dirLabel = when (countryDirection) {
                     "origin" -> stringResource(R.string.dir_origin)
@@ -699,10 +776,7 @@ private fun LoadCardItem(
     val context = LocalContext.current
     val isFresh = remember(load.createdAt) { FreightMetrics.isFresh(load.createdAt) }
     val relTime = remember(load.createdAt) { formatRelativeTime(load.createdAt) }
-    val weightText = remember(load.id) {
-        val w = FreightMetrics.formatWeight(context, load)
-        if (w.isNotEmpty()) w else context.getString(R.string.weight_value, load.weightTon.toInt().toString())
-    }
+    val weightText = FreightMetrics.formatWeight(context, load).ifEmpty { "—" }
     val hasPrice = load.price != null && load.price > 0
     val priceText = remember(load.id) {
         if (hasPrice) FreightMetrics.formatPrice(context, load)
